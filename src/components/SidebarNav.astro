@@ -1,0 +1,205 @@
+---
+import type { ManualNode } from '../data/manual';
+import { isExactActive, isActivePath } from '../data/manual';
+
+interface Props {
+  nodes: ManualNode[];
+  currentPath: string;
+  depth?: number;
+}
+
+const { nodes, currentPath, depth = 0 } = Astro.props;
+---
+
+<ul class:list={['sidebar-nav', depth > 0 && 'sidebar-nav--nested']} data-depth={depth}>
+  {nodes.map((node) => {
+    const isActive = isExactActive(currentPath, node.href);
+    const hasChildren = node.children.length > 0;
+    const isInBranch = isActivePath(currentPath, node.href);
+
+    return (
+      <li class="sidebar-nav__item">
+        {hasChildren ? (
+          <details
+            class="sidebar-nav__branch"
+            data-branch-id={node.id}
+            open={isInBranch}
+          >
+            <summary class="sidebar-nav__summary">
+              <span class="sidebar-nav__chevron" aria-hidden="true"></span>
+              <a
+                href={node.href}
+                class:list={[
+                  'sidebar-nav__link',
+                  'sidebar-nav__link--branch',
+                  { 'sidebar-nav__link--active': isActive },
+                ]}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                <span class="sidebar-nav__number">{node.number}</span>
+                <span class="sidebar-nav__title">{node.title}</span>
+              </a>
+            </summary>
+            <Astro.self nodes={node.children} currentPath={currentPath} depth={depth + 1} />
+          </details>
+        ) : (
+          <a
+            href={node.href}
+            class:list={['sidebar-nav__link', 'sidebar-nav__link--leaf', { 'sidebar-nav__link--active': isActive }]}
+            aria-current={isActive ? 'page' : undefined}
+          >
+            <span class="sidebar-nav__number">{node.number}</span>
+            <span class="sidebar-nav__title">{node.title}</span>
+          </a>
+        )}
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .sidebar-nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .sidebar-nav--nested {
+    padding: var(--space-xs) 0 var(--space-xs) var(--space-md);
+    margin-left: var(--space-sm);
+    border-left: 1px solid var(--color-border);
+  }
+
+  .sidebar-nav__item + .sidebar-nav__item {
+    margin-top: 2px;
+  }
+
+  .sidebar-nav__branch {
+    border-radius: var(--radius-md);
+  }
+
+  .sidebar-nav__summary {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    list-style: none;
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    transition: background var(--transition-fast);
+  }
+
+  .sidebar-nav__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sidebar-nav__summary::marker {
+    content: '';
+  }
+
+  .sidebar-nav__summary:hover {
+    background: var(--color-bg-alt);
+  }
+
+  .sidebar-nav__chevron {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.75rem;
+    margin-top: 0.15rem;
+    position: relative;
+    opacity: 0.7;
+    transition: transform var(--transition-fast), opacity var(--transition-fast);
+  }
+
+  .sidebar-nav__chevron::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 5px solid var(--color-cyan);
+    transform: translate(-40%, -50%);
+    transition: border-color var(--transition-fast);
+  }
+
+  .sidebar-nav__branch[open] > .sidebar-nav__summary .sidebar-nav__chevron {
+    transform: none;
+  }
+
+  .sidebar-nav__branch[open] > .sidebar-nav__summary .sidebar-nav__chevron::before {
+    border-left: none;
+    border-top: 5px solid var(--color-pink);
+    border-right: 4px solid transparent;
+    border-left: 4px solid transparent;
+    transform: translate(-50%, -30%);
+  }
+
+  .sidebar-nav__branch[open] > .sidebar-nav__summary {
+    background: rgba(79, 193, 255, 0.06);
+  }
+
+  .sidebar-nav__link {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: var(--color-text);
+    transition: color var(--transition-fast);
+  }
+
+  .sidebar-nav__link--branch {
+    padding-left: 0;
+  }
+
+  .sidebar-nav__link--leaf {
+    padding: var(--space-sm) var(--space-md);
+    padding-left: calc(1.25rem + var(--space-xs));
+  }
+
+  .sidebar-nav__link:hover {
+    color: var(--color-cyan);
+  }
+
+  .sidebar-nav__link--active {
+    background: var(--color-accent-soft);
+    box-shadow: inset 2px 0 0 var(--color-pink);
+    border-radius: var(--radius-md);
+  }
+
+  .sidebar-nav__link--active .sidebar-nav__title {
+    color: var(--color-pink);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .sidebar-nav__number {
+    flex-shrink: 0;
+    font-size: 0.65rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-yellow);
+    min-width: 1.75rem;
+    line-height: 1.4;
+  }
+
+  .sidebar-nav__title {
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-normal);
+    color: var(--color-text-muted);
+  }
+
+  .sidebar-nav__link--active .sidebar-nav__number {
+    color: var(--color-pink);
+  }
+
+  :global(.sidebar-nav[data-depth='0'] > .sidebar-nav__item > .sidebar-nav__branch > .sidebar-nav__summary .sidebar-nav__title),
+  :global(.sidebar-nav[data-depth='0'] > .sidebar-nav__item > .sidebar-nav__link--leaf .sidebar-nav__title) {
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    font-weight: var(--font-weight-medium);
+  }
+</style>

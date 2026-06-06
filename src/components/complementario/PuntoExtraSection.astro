@@ -1,0 +1,111 @@
+---
+import type { PuntoExtraSectionContent } from '../../types/punto-extra-content';
+import LessonArticle from '../LessonArticle.astro';
+import ConceptBox from './ConceptBox.astro';
+import KeyIdeaBox from './KeyIdeaBox.astro';
+import TipBox from './TipBox.astro';
+import RememberBox from './RememberBox.astro';
+import SummaryBox from './SummaryBox.astro';
+import '../../styles/complementario.css';
+
+interface Props {
+  content: PuntoExtraSectionContent;
+}
+
+const { content } = Astro.props;
+const hasToc = content.toc.length > 0;
+---
+
+<LessonArticle class="pe-section">
+  {hasToc && (
+    <nav class="pe-toc" aria-labelledby="pe-toc-heading">
+      <h2 id="pe-toc-heading" class="pe-toc__heading">En esta página</h2>
+      <ol class="pe-toc__list">
+        {content.toc.map((item) => (
+          <li>
+            <a href={`#${item.id}`} class="pe-toc__link">
+              {item.title}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )}
+
+  <div class="pe-body">
+    <section id="introduccion" class="pe-block">
+      <h2 class="pe-heading">Introducción</h2>
+      <p>{content.introduction}</p>
+    </section>
+
+    {content.development.length > 0 && (
+      <section id="desarrollo" class="pe-block">
+        <h2 class="pe-heading">Desarrollo</h2>
+        {content.development.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </section>
+    )}
+
+    {content.keyConcepts.length > 0 && (
+      <section id="conceptos-clave" class="pe-block">
+        <h2 class="pe-heading">Conceptos clave</h2>
+        <div class="pe-concepts">
+          {content.keyConcepts.map((concept) => (
+            <ConceptBox term={concept.term}>
+              <p>{concept.definition}</p>
+            </ConceptBox>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {content.keyIdeas.length > 0 && (
+      <section id="ideas-importantes" class="pe-block">
+        <KeyIdeaBox title="Ideas importantes">
+          <ul>
+            {content.keyIdeas.map((idea) => (
+              <li>{idea}</li>
+            ))}
+          </ul>
+        </KeyIdeaBox>
+      </section>
+    )}
+
+    {content.practicalTips.length > 0 && (
+      <section id="recomendaciones" class="pe-block">
+        <TipBox title="Recomendaciones prácticas">
+          <ul>
+            {content.practicalTips.map((tip) => (
+              <li>{tip}</li>
+            ))}
+          </ul>
+        </TipBox>
+      </section>
+    )}
+
+    {content.remember.length > 0 && (
+      <section id="recordar" class="pe-block">
+        <RememberBox>
+          <ul>
+            {content.remember.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </RememberBox>
+      </section>
+    )}
+
+    {content.summary.length > 0 && (
+      <section id="resumen" class="pe-block">
+        <SummaryBox>
+          <ul>
+            {content.summary.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </SummaryBox>
+      </section>
+    )}
+  </div>
+</LessonArticle>

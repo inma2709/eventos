@@ -1,0 +1,56 @@
+---
+interface Props {
+  title?: string;
+  variant?: 'info' | 'tip' | 'warning';
+}
+
+const { title, variant = 'info' } = Astro.props;
+---
+
+<aside class:list={['highlight-box', `highlight-box--${variant}`]} role="note">
+  {title && <p class="highlight-box__title">{title}</p>}
+  <div class="highlight-box__content">
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .highlight-box {
+    margin: 0 0 var(--space-xl);
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    border-left: 4px solid var(--color-accent);
+    background: var(--color-accent-soft);
+  }
+
+  .highlight-box--tip {
+    border-left-color: var(--color-cyan);
+    background: var(--color-accent-cyan-soft);
+  }
+
+  .highlight-box--warning {
+    border-left-color: var(--color-yellow);
+    background: var(--color-accent-yellow-soft);
+  }
+
+  .highlight-box__title {
+    margin: 0 0 var(--space-sm);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-pink);
+  }
+
+  .highlight-box--tip .highlight-box__title {
+    color: var(--color-cyan);
+  }
+
+  .highlight-box--warning .highlight-box__title {
+    color: var(--color-yellow);
+  }
+
+  .highlight-box__content :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>

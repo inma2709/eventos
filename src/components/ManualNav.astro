@@ -1,0 +1,105 @@
+---
+import type { ManualNode } from '../data/manual';
+import { getAdjacentNodes } from '../data/manual';
+
+interface Props {
+  node: ManualNode;
+}
+
+const { node } = Astro.props;
+const { prev, next } = getAdjacentNodes(node);
+
+if (!prev && !next) return null;
+---
+
+<nav class="manual-nav" aria-label="Navegación entre secciones">
+  {prev ? (
+    <a href={prev.href} class="manual-nav__link manual-nav__link--prev">
+      <span class="manual-nav__label">Anterior</span>
+      <span class="manual-nav__number">{prev.number}</span>
+      <span class="manual-nav__title">{prev.title}</span>
+    </a>
+  ) : (
+    <span></span>
+  )}
+
+  {next ? (
+    <a href={next.href} class="manual-nav__link manual-nav__link--next">
+      <span class="manual-nav__label">Siguiente</span>
+      <span class="manual-nav__number">{next.number}</span>
+      <span class="manual-nav__title">{next.title}</span>
+    </a>
+  ) : (
+    <span></span>
+  )}
+</nav>
+
+<style>
+  .manual-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-lg);
+    margin-top: var(--space-3xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .manual-nav__link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    max-width: 46%;
+    padding: var(--space-md) var(--space-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: var(--color-text);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .manual-nav__link:hover {
+    border-color: var(--color-pink);
+    box-shadow: var(--shadow-glow-pink);
+    color: var(--color-cyan);
+  }
+
+  .manual-nav__link--next {
+    text-align: right;
+    margin-left: auto;
+  }
+
+  .manual-nav__label {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-pink);
+  }
+
+  .manual-nav__number {
+    font-size: var(--font-size-xs);
+    color: var(--color-yellow);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .manual-nav__title {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+  }
+
+  @media (max-width: 480px) {
+    .manual-nav {
+      flex-direction: column;
+    }
+
+    .manual-nav__link {
+      max-width: 100%;
+    }
+
+    .manual-nav__link--next {
+      text-align: left;
+    }
+  }
+</style>

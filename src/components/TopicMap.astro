@@ -1,0 +1,98 @@
+---
+export interface TopicMapItem {
+  number: string;
+  title: string;
+  href: string;
+  description: string;
+}
+
+interface Props {
+  title?: string;
+  items: TopicMapItem[];
+}
+
+const { title = 'Mapa del tema', items } = Astro.props;
+---
+
+<nav class="topic-map" aria-labelledby="topic-map-heading">
+  <h2 id="topic-map-heading" class="topic-map__title">{title}</h2>
+  <ol class="topic-map__list">
+    {items.map((item) => (
+      <li class="topic-map__item">
+        <a href={item.href} class="topic-map__link">
+          <span class="topic-map__number">{item.number}</span>
+          <span class="topic-map__content">
+            <span class="topic-map__label">{item.title}</span>
+            <span class="topic-map__desc">{item.description}</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .topic-map {
+    margin-bottom: var(--space-2xl);
+    padding: var(--space-lg);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .topic-map__title {
+    margin: 0 0 var(--space-md);
+    font-size: var(--font-size-lg);
+    color: var(--color-cyan);
+  }
+
+  .topic-map__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .topic-map__item + .topic-map__item {
+    margin-top: var(--space-sm);
+  }
+
+  .topic-map__link {
+    display: flex;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: inherit;
+    transition: background var(--transition-fast);
+  }
+
+  .topic-map__link:hover {
+    background: var(--color-surface);
+  }
+
+  .topic-map__number {
+    flex-shrink: 0;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-yellow);
+    min-width: 2.5rem;
+  }
+
+  .topic-map__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .topic-map__label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-white);
+  }
+
+  .topic-map__desc {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    line-height: var(--line-height-normal);
+  }
+</style>

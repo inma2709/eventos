@@ -1,0 +1,261 @@
+---
+import { manualTree } from '../data/manual';
+import { puntoExtra1Meta } from '../data/punto-extra-1/tree';
+import SidebarNav from './SidebarNav.astro';
+
+interface Props {
+  currentPath: string;
+  id?: string;
+}
+
+const { currentPath, id = 'course-sidebar' } = Astro.props;
+const extraManualHref = `/${puntoExtra1Meta.basePath}`;
+const isExtraManualActive = currentPath.replace(/\/$/, '').startsWith(extraManualHref);
+---
+
+<aside class="sidebar" id={id} aria-label="Índice del manual">
+  <div class="sidebar__header">
+    <h2 class="sidebar__title">Índice del manual</h2>
+    <button
+      type="button"
+      class="sidebar__close"
+      id="sidebar-close"
+      aria-label="Cerrar menú"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+
+  <div class="sidebar__tools">
+    <button type="button" class="sidebar__tool-btn" id="sidebar-expand-all">
+      Expandir todo
+    </button>
+    <button type="button" class="sidebar__tool-btn" id="sidebar-collapse-all">
+      Colapsar todo
+    </button>
+  </div>
+
+  <nav class="sidebar__nav">
+    <a href="/" class:list={['sidebar__home', { 'sidebar__home--active': currentPath === '/' || currentPath === '' }]}>
+      <span class="sidebar__home-icon" aria-hidden="true">◆</span>
+      <span>Inicio del manual</span>
+    </a>
+    <a
+      href={extraManualHref}
+      class:list={['sidebar__home', 'sidebar__home--extra', { 'sidebar__home--active': isExtraManualActive }]}
+    >
+      <span class="sidebar__home-icon" aria-hidden="true">◇</span>
+      <span>
+        <span class="sidebar__extra-label">Punto Extra 1</span>
+        <span class="sidebar__extra-title">El ABC en la Organización de Eventos</span>
+      </span>
+    </a>
+    <SidebarNav nodes={manualTree} currentPath={currentPath} />
+  </nav>
+</aside>
+
+<div class="sidebar-overlay" id="sidebar-overlay" hidden aria-hidden="true"></div>
+
+<style>
+  .sidebar {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    z-index: var(--z-sidebar);
+    width: var(--sidebar-width);
+    height: calc(100vh - var(--header-height));
+    background: var(--color-surface);
+    border-right: 1px solid var(--color-border);
+    overflow-y: auto;
+    transition: transform var(--transition-base);
+    will-change: transform;
+  }
+
+  .sidebar__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    background: var(--color-surface);
+    z-index: 2;
+  }
+
+  .sidebar__tools {
+    display: flex;
+    gap: var(--space-xs);
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 3.25rem;
+    background: var(--color-surface);
+    z-index: 1;
+  }
+
+  .sidebar__tool-btn {
+    flex: 1;
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-alt);
+    color: var(--color-text-muted);
+    font-size: 0.65rem;
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
+  }
+
+  .sidebar__tool-btn:hover {
+    border-color: var(--color-cyan);
+    color: var(--color-cyan);
+    background: var(--color-accent-cyan-soft);
+  }
+
+  .sidebar__title {
+    margin: 0;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+  }
+
+  .sidebar__close {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .sidebar__close:hover {
+    background: var(--color-bg-alt);
+    color: var(--color-text);
+  }
+
+  .sidebar__nav {
+    padding: var(--space-md);
+  }
+
+  .sidebar__home {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    margin-bottom: var(--space-md);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    transition: border-color var(--transition-fast), background var(--transition-fast);
+  }
+
+  .sidebar__home:hover {
+    border-color: var(--color-cyan);
+    color: var(--color-cyan);
+  }
+
+  .sidebar__home--active {
+    background: var(--color-accent-soft);
+    border-color: var(--color-pink);
+    color: var(--color-pink);
+  }
+
+  .sidebar__home-icon {
+    color: var(--color-yellow);
+  }
+
+  .sidebar__home--extra {
+    flex-direction: row;
+    align-items: flex-start;
+    margin-bottom: var(--space-md);
+    border-style: dashed;
+  }
+
+  .sidebar__home--extra .sidebar__home-icon {
+    color: var(--color-cyan);
+    margin-top: 0.1rem;
+  }
+
+  .sidebar__extra-label {
+    display: block;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-yellow);
+    margin-bottom: 0.125rem;
+  }
+
+  .sidebar__extra-title {
+    display: block;
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-normal);
+    color: var(--color-text-muted);
+  }
+
+  .sidebar__home--extra.sidebar__home--active .sidebar__extra-title {
+    color: var(--color-pink);
+  }
+
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    top: var(--header-height);
+    z-index: var(--z-overlay);
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(2px);
+  }
+
+  .sidebar-overlay.is-visible {
+    display: block;
+  }
+
+  @media (min-width: 769px) {
+    body.sidebar-collapsed .sidebar {
+      transform: translateX(-100%);
+    }
+
+    .sidebar-overlay {
+      display: none !important;
+    }
+
+    .sidebar__close {
+      display: flex;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .sidebar {
+      transform: translateX(-100%);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .sidebar.is-open {
+      transform: translateX(0);
+    }
+
+    .sidebar__close {
+      display: flex;
+    }
+  }
+
+  body.presentation-mode .sidebar {
+    display: none !important;
+  }
+</style>

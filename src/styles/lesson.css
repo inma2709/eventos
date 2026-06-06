@@ -1,0 +1,122 @@
+.lesson {
+  --lesson-heading-color: var(--color-cyan);
+}
+
+.lesson :global(h2) {
+  margin-top: var(--space-2xl);
+  margin-bottom: var(--space-md);
+}
+
+.lesson :global(h2:first-of-type) {
+  margin-top: 0;
+}
+
+.lesson :global(h3) {
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-xl);
+  color: var(--lesson-heading-color);
+}
+
+.lesson :global(h4) {
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-sm);
+  font-size: var(--font-size-lg);
+  color: var(--color-white);
+}
+
+.lesson :global(p),
+.lesson :global(li) {
+  max-width: 72ch;
+}
+
+.lesson :global(.pill-list) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  list-style: none;
+  padding: 0;
+  margin: var(--space-md) 0 var(--space-lg);
+}
+
+.lesson :global(.pill-list li) {
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-accent-cyan-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+}
+
+.lesson :global(.roi-grid),
+.lesson :global(.roles-grid) {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  margin: var(--space-xl) 0;
+}
+
+.lesson :global(.compare-grid) {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  margin: var(--space-lg) 0;
+}
+
+.lesson :global(.compare-card) {
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+}
+
+.lesson :global(.compare-card h4) {
+  margin-top: 0;
+}
+
+.lesson :global(.compare-card ul) {
+  margin-bottom: 0;
+  font-size: var(--font-size-sm);
+}
+
+.lesson :global(.compare-card--positive) {
+  background: var(--color-accent-cyan-soft);
+  border-color: var(--color-cyan);
+}
+
+.lesson :global(.compare-card--negative) {
+  background: rgba(255, 121, 198, 0.08);
+  border-color: var(--color-pink);
+}
+
+.lesson :global(.def-table) {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-lg) 0;
+  font-size: var(--font-size-sm);
+}
+
+.lesson :global(.def-table th),
+.lesson :global(.def-table td) {
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.lesson :global(.def-table th) {
+  background: var(--color-bg-alt);
+  color: var(--color-cyan);
+  font-weight: var(--font-weight-semibold);
+}
+
+.lesson :global(.media-slot[data-type='image'] .content-image img) {
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  background: var(--color-bg-alt);
+}
+
+@media (min-width: 900px) {
+  .lesson :global(.roles-grid) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

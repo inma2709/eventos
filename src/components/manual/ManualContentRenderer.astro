@@ -1,0 +1,133 @@
+---
+import type { ContentBlock } from '../../types/manual-content';
+import Callout from './Callout.astro';
+import ActivityBox from './ActivityBox.astro';
+import ManualContentRenderer from './ManualContentRenderer.astro';
+
+interface Props {
+  blocks: ContentBlock[];
+}
+
+const { blocks } = Astro.props;
+
+const URL_RE = /(https?:\/\/[^\s]+)/g;
+---
+
+{
+  blocks.map((block) => {
+    switch (block.type) {
+      case 'heading': {
+        const Tag = `h${block.level}` as 'h2' | 'h3' | 'h4';
+        return (
+          <Tag id={block.id} class="manual-heading">
+            {block.text}
+          </Tag>
+        );
+      }
+      case 'paragraph': {
+        const parts = block.text.split(URL_RE);
+        return (
+          <p>
+            {parts.map((part) =>
+              /^https?:\/\//.test(part) ? (
+                <a href={part} target="_blank" rel="noopener noreferrer" class="manual-link">
+                  {part}
+                </a>
+              ) : (
+                part
+              )
+            )}
+          </p>
+        );
+      }
+      case 'list': {
+        const ListTag = block.ordered ? 'ol' : 'ul';
+        return (
+          <ListTag class="manual-list">
+            {block.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ListTag>
+        );
+      }
+      case 'table':
+        return (
+          <figure class="manual-table-wrap">
+            <table class="manual-table">
+              {block.caption && <caption>{block.caption}</caption>}
+              <thead>
+                <tr>
+                  {block.headers.map((h) => (
+                    <th scope="col">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {block.rows.map((row) => (
+                  <tr>
+                    {row.map((cell) => (
+                      <td>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </figure>
+        );
+      case 'callout':
+        return (
+          <Callout title={block.title} variant={block.variant}>
+            <ManualContentRenderer blocks={block.blocks} />
+          </Callout>
+        );
+      case 'activity':
+        return (
+          <ActivityBox title={block.title}>
+            <p>{block.text}</p>
+          </ActivityBox>
+        );
+      case 'quiz':
+        return (
+          <section class="manual-quiz" aria-labelledby={`quiz-${block.title.replace(/\s+/g, '-')}`}>
+            <h3 class="manual-quiz__title" id={`quiz-${block.title.replace(/\s+/g, '-')}`}>
+              {block.title}
+            </h3>
+            <p class="manual-quiz__question">{block.question}</p>
+            {block.options && block.options.length > 0 && (
+              <ul class="manual-quiz__options" role="list">
+                {block.options.map((opt) => (
+                  <li>{opt}</li>
+                ))}
+              </ul>
+            )}
+            {block.answer && (
+              <p class="manual-quiz__answer">
+                <strong>Respuesta:</strong> {block.answer}
+              </p>
+            )}
+          </section>
+        );
+      case 'image':
+        return (
+          <figure class="manual-image" role="img" aria-label={block.alt}>
+            <div class="manual-image__placeholder" aria-hidden="true">
+              <span class="manual-image__icon">🖼</span>
+            </div>
+            <figcaption>
+              <strong>{block.alt}</strong>
+              <p>{block.description}</p>
+            </figcaption>
+          </figure>
+        );
+      case 'quote':
+        return (
+          <blockquote class="manual-quote" cite={block.attribution}>
+            <p>{block.text}</p>
+            {block.attribution && <footer>— {block.attribution}</footer>}
+          </blockquote>
+        );
+      default:
+        return null;
+    }
+  })
+}

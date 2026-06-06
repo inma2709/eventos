@@ -1,0 +1,50 @@
+---
+import { puntoExtra1Meta } from '../../data/punto-extra-1/tree';
+import { extra1Chapters } from '../../data/punto-extra-1/nav';
+import ComplementarioSidebarNav from './ComplementarioSidebarNav.astro';
+
+interface Props {
+  currentPath: string;
+  id?: string;
+}
+
+const { currentPath, id = 'complementario-sidebar' } = Astro.props;
+const hubPath = `/${puntoExtra1Meta.basePath}`;
+const isHubActive = currentPath.replace(/\/$/, '') === hubPath.replace(/\/$/, '');
+---
+
+<aside class="sidebar" id={id} aria-label="Índice del manual complementario">
+  <div class="sidebar__header">
+    <h2 class="sidebar__title">Punto Extra 1</h2>
+    <button
+      type="button"
+      class="sidebar__close"
+      id="complementario-sidebar-close"
+      aria-label="Cerrar menú"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+
+  <div class="sidebar__tools">
+    <button type="button" class="sidebar__tool-btn" id="complementario-sidebar-expand-all">
+      Expandir todo
+    </button>
+    <button type="button" class="sidebar__tool-btn" id="complementario-sidebar-collapse-all">
+      Colapsar todo
+    </button>
+  </div>
+
+  <nav class="sidebar__nav">
+    <a
+      href={hubPath}
+      class:list={['sidebar__home', { 'sidebar__home--active': isHubActive }]}
+    >
+      <span class="sidebar__home-icon" aria-hidden="true">◆</span>
+      <span>Índice general</span>
+    </a>
+    <ComplementarioSidebarNav nodes={extra1Chapters} currentPath={currentPath} />
+  </nav>
+</aside>
+
+<div class="sidebar-overlay" id="complementario-sidebar-overlay" hidden aria-hidden="true"></div>

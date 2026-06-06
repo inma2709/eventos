@@ -1,0 +1,14 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title = 'Ideas clave' } = Astro.props;
+---
+
+<aside class="pe-box pe-box--idea" aria-labelledby="key-ideas-heading">
+  <h3 class="pe-box__heading" id="key-ideas-heading">{title}</h3>
+  <div class="pe-box__body">
+    <slot />
+  </div>
+</aside>

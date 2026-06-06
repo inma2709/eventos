@@ -1,0 +1,14 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title = 'Ejemplo' } = Astro.props;
+---
+
+<figure class="example-box" role="group" aria-label={title}>
+  <figcaption class="example-box__title">{title}</figcaption>
+  <div class="example-box__body">
+    <slot />
+  </div>
+</figure>

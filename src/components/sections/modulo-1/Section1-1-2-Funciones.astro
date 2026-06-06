@@ -1,0 +1,146 @@
+---
+import LessonArticle from '../../LessonArticle.astro';
+import HighlightBox from '../../content/HighlightBox.astro';
+import InfoCard from '../../content/InfoCard.astro';
+import ContentList from '../../content/ContentList.astro';
+import ExternalLink from '../../content/ExternalLink.astro';
+import MediaSlot from '../../content/MediaSlot.astro';
+---
+
+<LessonArticle>
+  <section class="content-section">
+    <h2>1.1.2 Funciones y necesidad del protocolo en la actualidad</h2>
+
+    <h3>Introducción al protocolo</h3>
+    <p>
+      El protocolo es una disciplina que regula el comportamiento humano, el orden, las jerarquías, las normas, los usos
+      y las costumbres en determinados actos en sociedad. Lleva aparejado, por tanto, el ordenar tiempos, personas y
+      espacios y lleva implícitos dos elementos fundamentales: el ceremonial y la etiqueta.
+    </p>
+    <p>
+      Por un lado, el ceremonial entendido como el contenido y desarrollo de los actos, así como el conjunto de
+      formalidades que se observan en los actos sociales, y que dotan de solemnidad. Por otro lado, la etiqueta define
+      las pautas de comportamiento a seguir en determinadas circunstancias y el tipo de vestimenta que hay que utilizar
+      en las mismas. El protocolo es la transcripción escrita o reglada de tradiciones, costumbres y usos que se
+      materializan en el ceremonial que lleva aparejado el conjunto de formalidades para la organización de actos.
+    </p>
+    <p>
+      Cuando se habla de protocolo se está haciendo referencia a un concepto que tiene varias acepciones. En función de
+      lo que haga referencia, existen diversos tipos de protocolo que deben aplicarse. Entre los tipos de protocolo
+      existentes se podrían destacar los siguientes:
+    </p>
+
+    <div class="protocol-types-grid">
+      <InfoCard title="Protocolo social" icon="🤝">
+        <p>
+          Es el conjunto de normas que por tradición se establece el comportamiento en acto social.
+        </p>
+      </InfoCard>
+      <InfoCard title="Protocolo oficial" icon="🏛">
+        <p>
+          Se suele aplicar cuando en actos diplomáticos, con reyes, presidentes del gobierno, es el protocolo más
+          común.
+        </p>
+      </InfoCard>
+      <InfoCard title="Protocolo de empresa" icon="💼">
+        <p>
+          Conjuntos de normas que establece la empresa para la estancia en ella.
+        </p>
+      </InfoCard>
+      <InfoCard title="Protocolo diplomático" icon="🌐">
+        <p>
+          Muy similar al protocolo oficial. Hace referencia al conjunto de normas que deben aplicarse en actos
+          diplomáticos.
+        </p>
+      </InfoCard>
+    </div>
+    <p>Aun siendo estos los principales protocolos existen otros tipos.</p>
+
+    <h3>Funciones y necesidad del protocolo en la actualidad</h3>
+    <p>
+      El protocolo en eventos es una herramienta de comunicación esencial para lograr que el acto celebrado sea un
+      éxito, se debe destacar diversas funciones que posee este dentro de los eventos, por lo que a continuación se
+      detallará las funciones del protocolo en eventos:
+    </p>
+
+    <p>
+      A continuación, encontrará un enlace en el cual podrá obtener más información sobre ¿Por qué es importante el
+      protocolo en eventos?
+    </p>
+    <p>
+      <ExternalLink
+        href="https://www.escueladenegociosydireccion.com/revista/business/importante-protocolo-en-eventos/"
+        label="¿Por qué es importante el protocolo en eventos? — Escuela de Negocios y Dirección"
+      />
+    </p>
+
+    <MediaSlot
+      type="video"
+      label="Vídeo complementario"
+      videoId="oW1abMPywT4"
+      title="El protocolo es imprescindible en el mundo empresarial — Tinku"
+      caption="Reflexión sobre la importancia del protocolo en el ámbito empresarial."
+      externalUrl="https://www.youtube.com/watch?v=oW1abMPywT4"
+      externalLinkLabel="YouTube"
+    />
+
+    <ContentList title="Funciones del protocolo en eventos">
+      <li>Conocer el día que se llevara a cabo el evento con la hora exacta a la que comenzara.</li>
+      <li>Conocer todo sobre el lugar donde se desarrollará el evento y los servicios a prestar.</li>
+      <li>Identificar claramente el tipo de evento en el que se prestará los servicios.</li>
+      <li>Conocer la lista de autoridades que asistirán y saber el número de personas que asistirán al evento.</li>
+      <li>Realizar la distribución de los sitios.</li>
+      <li>Si el caso lo requiere realizar un mapa con la ubicación</li>
+      <li>Tener listo todos los materiales que se servirán en el evento.</li>
+      <li>Llegar como mínimo media hora antes de la hora señalada.</li>
+    </ContentList>
+
+    <p>
+      El protocolo en la actualidad se emplea como una herramienta de mercadeo, donde las organizaciones manejan las
+      buenas maneras con el fin de diferenciarse de la competencia.
+    </p>
+
+    <HighlightBox title="Recuerde" variant="tip">
+      <p class="recuerde__heading">Tipos de protocolo</p>
+      <ul class="recuerde__list">
+        <li>Protocolo social</li>
+        <li>Protocolo oficial</li>
+        <li>Protocolo de empresa</li>
+        <li>Protocolo diplomático</li>
+      </ul>
+    </HighlightBox>
+  </section>
+</LessonArticle>
+
+<style>
+  .protocol-types-grid {
+    display: grid;
+    gap: var(--space-lg);
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    margin: var(--space-xl) 0 var(--space-md);
+  }
+
+  .recuerde__heading {
+    margin: 0 0 var(--space-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-white);
+  }
+
+  .recuerde__list {
+    display: grid;
+    gap: var(--space-sm);
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .recuerde__list li {
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    color: var(--color-cyan);
+  }
+</style>

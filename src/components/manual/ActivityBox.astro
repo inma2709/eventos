@@ -1,0 +1,14 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<section class="activity-box" aria-labelledby={`activity-${title.replace(/\s+/g, '-')}`}>
+  <h3 class="activity-box__title" id={`activity-${title.replace(/\s+/g, '-')}`}>{title}</h3>
+  <div class="activity-box__body">
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,38 @@
+---
+interface Props {
+  ordered?: boolean;
+  title?: string;
+}
+
+const { ordered = false, title } = Astro.props;
+const Tag = ordered ? 'ol' : 'ul';
+---
+
+<div class="content-list">
+  {title && <p class="content-list__title">{title}</p>}
+  <Tag class="content-list__items">
+    <slot />
+  </Tag>
+</div>
+
+<style>
+  .content-list {
+    margin-bottom: var(--space-xl);
+  }
+
+  .content-list__title {
+    margin: 0 0 var(--space-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+  }
+
+  .content-list__items {
+    margin: 0;
+    padding-left: var(--space-xl);
+  }
+
+  .content-list__items :global(li) {
+    margin-bottom: var(--space-sm);
+    line-height: var(--line-height-relaxed);
+  }
+</style>

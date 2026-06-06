@@ -1,0 +1,84 @@
+---
+import type { ExtraNavNode } from '../../data/punto-extra-1/nav';
+import { getExtra1Breadcrumbs } from '../../data/punto-extra-1/nav';
+import { puntoExtra1Meta } from '../../data/punto-extra-1/tree';
+
+interface Props {
+  node: ExtraNavNode;
+}
+
+const { node } = Astro.props;
+const crumbs = getExtra1Breadcrumbs(node);
+const hubHref = `/${puntoExtra1Meta.basePath}`;
+---
+
+<nav class="breadcrumb" aria-label="Ruta de navegación">
+  <ol class="breadcrumb__list">
+    <li class="breadcrumb__item">
+      <a href="/">Curso</a>
+    </li>
+    <li class="breadcrumb__item">
+      {node.path === puntoExtra1Meta.basePath ? (
+        <span aria-current="page">Punto Extra 1</span>
+      ) : (
+        <a href={hubHref}>Punto Extra 1</a>
+      )}
+    </li>
+    {crumbs
+      .filter((c) => c.path !== puntoExtra1Meta.basePath)
+      .map((crumb, i, arr) => (
+        <li class="breadcrumb__item">
+          {i === arr.length - 1 ? (
+            <span aria-current="page">
+              {crumb.number} {crumb.title}
+            </span>
+          ) : (
+            <a href={crumb.href}>{crumb.number}</a>
+          )}
+        </li>
+      ))}
+  </ol>
+</nav>
+
+<style>
+  .breadcrumb {
+    margin-bottom: var(--space-lg);
+  }
+
+  .breadcrumb__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--font-size-xs);
+  }
+
+  .breadcrumb__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--color-text-muted);
+  }
+
+  .breadcrumb__item:not(:last-child)::after {
+    content: '›';
+    color: var(--color-border);
+    margin-left: var(--space-xs);
+  }
+
+  .breadcrumb__item a {
+    color: var(--color-cyan);
+    text-decoration: none;
+  }
+
+  .breadcrumb__item a:hover {
+    color: var(--color-pink);
+  }
+
+  .breadcrumb__item span {
+    color: var(--color-text);
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+import ComplementarioLayout from '../../../layouts/ComplementarioLayout.astro';
+import ComplementarioBreadcrumb from '../../../components/complementario/ComplementarioBreadcrumb.astro';
+import PageHero from '../../../components/PageHero.astro';
+import PuntoExtraSection from '../../../components/complementario/PuntoExtraSection.astro';
+import ChapterNavigation from '../../../components/complementario/ChapterNavigation.astro';
+import { extra1Hub, extra1Chapters } from '../../../data/punto-extra-1/nav';
+import { getPuntoExtra1Content } from '../../../data/punto-extra-1/content';
+import { puntoExtra1Meta } from '../../../data/punto-extra-1/tree';
+import '../../../styles/complementario.css';
+
+const node = extra1Hub;
+const pageContent = getPuntoExtra1Content(puntoExtra1Meta.basePath)!;
+---
+
+<ComplementarioLayout
+  title={puntoExtra1Meta.title}
+  description={puntoExtra1Meta.description}
+  unitLabel="Manual complementario"
+>
+  <ComplementarioBreadcrumb node={node} />
+
+  <PageHero
+    title={puntoExtra1Meta.title}
+    description={puntoExtra1Meta.subtitle}
+  />
+
+  <div class="pe-hub-meta">
+    <p><strong>Autoras:</strong> {puntoExtra1Meta.authors}</p>
+    <p><strong>Origen:</strong> «El ABC en la Organización de Eventos» — versión web resumida (~40 % del volumen original).</p>
+  </div>
+
+  <PuntoExtraSection content={pageContent} />
+
+  <section class="pe-hub-chapters" aria-labelledby="chapters-heading">
+    <h2 id="chapters-heading">Capítulos</h2>
+    {extra1Chapters.map((chapter) => (
+      <a href={chapter.href} class="pe-hub-chapter">
+        <span class="pe-hub-chapter__number">Capítulo {chapter.number}</span>
+        <p class="pe-hub-chapter__title">{chapter.title.replace(/^Capítulo \d+\.\s*/, '')}</p>
+      </a>
+    ))}
+  </section>
+
+  <ChapterNavigation node={node} />
+</ComplementarioLayout>

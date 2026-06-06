@@ -1,0 +1,148 @@
+---
+import LessonArticle from '../../LessonArticle.astro';
+import InfoCard from '../../content/InfoCard.astro';
+import HighlightBox from '../../content/HighlightBox.astro';
+import MediaSlot from '../../content/MediaSlot.astro';
+import PracticalActivity from '../../content/PracticalActivity.astro';
+---
+
+<LessonArticle>
+  <section class="content-section">
+    <h2>1.2.2 Componentes principales del acto</h2>
+    <p>
+      Cada rol tiene funciones distintas y <strong>no son intercambiables</strong>. Confundirlos genera errores graves:
+      dobles discursos de bienvenida, invitados mal ubicados, patrocinadores invisibles o un organizador que aparece
+      como anfitrión sin autoridad para ello.
+    </p>
+
+    <div class="roles-grid">
+      <InfoCard title="Organizador" icon="⚙">
+        <p>
+          <strong>Quién es:</strong> quien diseña, coordina y responde de que el acto ocurra según plan (empresa,
+          agencia o gabinete de protocolo).
+        </p>
+        <p>
+          <strong>Función:</strong> cronograma, proveedores, permisos, seating, guion técnico, briefing con seguridad
+          y comunicación. Suele estar <em>detrás</em> del foco público.
+        </p>
+        <p><strong>No debe:</strong> ocupar el lugar del anfitrión en el saludo institucional salvo que sea también la máxima autoridad convocante.</p>
+      </InfoCard>
+
+      <InfoCard title="Anfitrión" icon="★">
+        <p>
+          <strong>Quién es:</strong> la máxima autoridad de quien convoca (presidente, alcalde, director general, rector…).
+        </p>
+        <p>
+          <strong>Función:</strong> dar la bienvenida, marcar el tono, agradecer, cerrar simbólicamente el acto. Es la
+          «cara» institucional del evento.
+        </p>
+        <p><strong>Protocolo:</strong> interviene en apertura y clausura; su ubicación es la de mayor precedencia en el escenario.</p>
+      </InfoCard>
+
+      <InfoCard title="Invitado de honor" icon="✦">
+        <p>
+          <strong>Quién es:</strong> personalidad externa o interna cuya presencia dignifica el acto (autoridad, experto,
+          embajador, cliente estratégico).
+        </p>
+        <p>
+          <strong>Función:</strong> aportar prestigio; a menudo pronuncia un discurso o realiza un gesto simbólico.
+        </p>
+        <p><strong>Ubicación:</strong> a la derecha del anfitrión (norma general en actos formales en España).</p>
+      </InfoCard>
+
+      <InfoCard title="Patrocinador" icon="◆">
+        <p>
+          <strong>Quién es:</strong> entidad que aporta financiación o recursos a cambio de visibilidad.
+        </p>
+        <p>
+          <strong>Función:</strong> reconocimiento público acorde al contrato (logos, agradecimiento, intervención breve si
+          está pactado).
+        </p>
+        <p><strong>Cuidado:</strong> equilibrar visibilidad comercial y sobriedad institucional.</p>
+      </InfoCard>
+
+      <InfoCard title="Promotor" icon="↗">
+        <p>
+          <strong>Quién es:</strong> quien impulsa la difusión (marketing, prensa, agencia de comunicación).
+        </p>
+        <p>
+          <strong>Función:</strong> convocatoria de público, notas de prensa, redes, acreditaciones de medios.
+        </p>
+        <p><strong>No debe:</strong> alterar el orden del acto ni las precedencias por necesidades mediáticas.</p>
+      </InfoCard>
+    </div>
+
+    <HighlightBox title="Regla de oro" variant="warning">
+      <p>
+        En la reunión de arranque, asigna un responsable nominal a cada rol y redacta en una tabla: <em>quién decide</em>,
+        <em>quién aprueba</em>, <em>quién ejecuta</em> y <em>quién aparece en público</em>.
+      </p>
+    </HighlightBox>
+  </section>
+
+  <MediaSlot
+    type="image"
+    src="/images/2.png"
+    alt="Ilustración de un acto protocolario: relación entre organizador, anfitrión, invitados y escenario"
+    title="Los roles en el espacio del evento"
+    caption="Referencia visual para ubicar a cada componente del acto en el escenario y en la experiencia del asistente."
+  />
+
+  <MediaSlot
+    type="video"
+    label="Vídeo 2"
+    embedUrl="https://canal.uned.es/videoplayer/67dd6001ccd889928d0d7124"
+    title="El protocolo en grandes eventos (episodio 09) — Canal UNED"
+    caption="Gestión del protocolo en actos masivos: contexto, imagen institucional, seguridad y secuencias."
+    externalUrl="https://canal.uned.es/video/67dd6001ccd889928d0d7124"
+    externalLinkLabel="Canal UNED"
+  />
+
+  <PracticalActivity
+    title="Taller «Quién es quién en mi acto»"
+    duration="45–60 minutos"
+    format="Trabajo en equipo (5–6 personas)"
+  >
+    <h3>Objetivo didáctico</h3>
+    <p>
+      Distinguir sin ambigüedad el papel del <strong>organizador, anfitrión, invitado de honor, patrocinador y
+      promotor</strong>, y traducir cada uno en decisiones y en el escenario.
+    </p>
+
+    <h3>Escenario propuesto</h3>
+    <p>
+      <strong>Inauguración de la nueva sede regional de una empresa</strong> con autoridad local, cliente estrella,
+      patrocinio de una entidad financiera y cobertura de prensa especializada.
+    </p>
+
+    <h3>Fase 1 — Asignación de roles (10 min)</h3>
+    <p>Cada integrante recibe una tarjeta-rol sin repetir en el equipo:</p>
+    <ul>
+      <li><strong>Organizador</strong> — Defiende cronograma y viabilidad.</li>
+      <li><strong>Anfitrión</strong> — Defiende mensaje institucional y precedencias.</li>
+      <li><strong>Invitado de honor</strong> — Defiende tiempo de palabra y ubicación.</li>
+      <li><strong>Patrocinador</strong> — Defiende visibilidad contractual.</li>
+      <li><strong>Promotor</strong> — Defiende medios y photocall.</li>
+    </ul>
+
+    <h3>Fase 2 — Construcción del acto (20 min)</h3>
+    <ol>
+      <li><strong>Objetivo</strong> y <strong>filosofía</strong> (una frase cada uno).</li>
+      <li><strong>Guion de 12 minutos</strong> con orden de intervenciones.</li>
+      <li><strong>Croquis de presencia</strong> en escenario y photocall.</li>
+      <li><strong>Un conflicto resuelto</strong> (p. ej. patrocinador pide 5 min no previstos).</li>
+    </ol>
+
+    <h3>Fase 3 — Puesta en común (15 min)</h3>
+    <p>Cada grupo expone croquis y conflicto resuelto (3 min máx.). El resto evalúa precedencias.</p>
+
+    <h3>Criterios de evaluación</h3>
+    <ul>
+      <li>¿El anfitrión concentra apertura/cierre?</li>
+      <li>¿El invitado de honor tiene ubicación acorde a su rango?</li>
+      <li>¿El patrocinador tiene visibilidad sin secuestrar el acto?</li>
+      <li>¿El promotor refuerza convocatoria sin alterar el guion?</li>
+      <li>¿El organizador garantiza timing sin convertirse en protagonista?</li>
+    </ul>
+  </PracticalActivity>
+</LessonArticle>

@@ -1,0 +1,14 @@
+---
+interface Props {
+  term: string;
+}
+
+const { term } = Astro.props;
+---
+
+<div class="definition-box" role="group" aria-labelledby={`def-${term.replace(/\s+/g, '-')}`}>
+  <h4 class="definition-box__term" id={`def-${term.replace(/\s+/g, '-')}`}>{term}</h4>
+  <div class="definition-box__body">
+    <slot />
+  </div>
+</div>

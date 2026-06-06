@@ -1,0 +1,280 @@
+/* Estilos del manual complementario — Punto Extra 1 */
+
+.pe-section {
+  --pe-toc-width: 220px;
+}
+
+.pe-toc {
+  margin: 0 0 var(--space-2xl);
+  padding: var(--space-lg);
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.pe-toc__heading {
+  margin: 0 0 var(--space-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-cyan);
+}
+
+.pe-toc__list {
+  margin: 0;
+  padding-left: var(--space-lg);
+  font-size: var(--font-size-sm);
+}
+
+.pe-toc__list li {
+  margin-bottom: var(--space-xs);
+}
+
+.pe-toc__link {
+  color: var(--color-text);
+  text-decoration: none;
+  line-height: var(--line-height-relaxed);
+  border-radius: var(--radius-sm);
+  padding: 2px 0;
+  transition: color var(--transition-fast);
+}
+
+.pe-toc__link:hover,
+.pe-toc__link:focus-visible {
+  color: var(--color-cyan);
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+.pe-body {
+  max-width: 72ch;
+}
+
+.pe-heading {
+  scroll-margin-top: calc(var(--header-height) + var(--space-lg));
+  margin-top: 0;
+}
+
+.pe-block {
+  margin-bottom: var(--space-2xl);
+}
+
+.pe-block p {
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text);
+}
+
+.pe-concepts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Cajas didácticas */
+.pe-box {
+  margin: 0;
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  border-left: 4px solid var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.pe-box__heading,
+.pe-box__label {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pe-box__body :global(p:last-child),
+.pe-box__body :global(ul:last-child) {
+  margin-bottom: 0;
+}
+
+.pe-box__body :global(ul) {
+  margin: 0;
+  padding-left: var(--space-lg);
+}
+
+.pe-box__body :global(li) {
+  margin-bottom: var(--space-xs);
+  line-height: var(--line-height-relaxed);
+}
+
+.pe-box--concept {
+  border-left-color: var(--color-cyan);
+  background: rgba(79, 193, 255, 0.08);
+}
+
+.pe-box--concept .pe-box__label {
+  color: var(--color-cyan);
+}
+
+.pe-box--idea {
+  border-left-color: var(--color-pink);
+  background: rgba(255, 105, 180, 0.08);
+}
+
+.pe-box--idea .pe-box__heading {
+  color: var(--color-pink);
+}
+
+.pe-box--tip {
+  border-left-color: #4ade80;
+  background: rgba(74, 222, 128, 0.08);
+}
+
+.pe-box--tip .pe-box__heading {
+  color: #4ade80;
+}
+
+.pe-box--warning {
+  border-left-color: var(--color-yellow);
+  background: rgba(255, 214, 10, 0.08);
+}
+
+.pe-box--warning .pe-box__heading {
+  color: var(--color-yellow);
+}
+
+.pe-box--remember {
+  border-left-color: var(--color-yellow);
+  background: rgba(255, 214, 10, 0.1);
+}
+
+.pe-box--remember .pe-box__heading {
+  color: var(--color-yellow);
+}
+
+.pe-box--summary {
+  border-left-color: var(--color-pink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left-width: 4px;
+}
+
+.pe-box--summary .pe-box__heading {
+  color: var(--color-pink);
+}
+
+/* Navegación entre capítulos */
+.pe-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  margin-top: var(--space-3xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--color-border);
+}
+
+.pe-nav__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  max-width: 46%;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  color: var(--color-text);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.pe-nav__link:hover {
+  border-color: var(--color-pink);
+  box-shadow: var(--shadow-glow-pink);
+  color: var(--color-cyan);
+}
+
+.pe-nav__link--next {
+  text-align: right;
+  margin-left: auto;
+}
+
+.pe-nav__label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-pink);
+}
+
+.pe-nav__number {
+  font-size: var(--font-size-xs);
+  color: var(--color-yellow);
+  font-weight: var(--font-weight-medium);
+}
+
+.pe-nav__title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+}
+
+@media (max-width: 480px) {
+  .pe-nav {
+    flex-direction: column;
+  }
+
+  .pe-nav__link {
+    max-width: 100%;
+  }
+
+  .pe-nav__link--next {
+    text-align: left;
+  }
+}
+
+/* Hub del complementario */
+.pe-hub-meta {
+  margin-bottom: var(--space-2xl);
+  padding: var(--space-lg);
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.pe-hub-meta p {
+  margin: 0 0 var(--space-xs);
+}
+
+.pe-hub-chapters {
+  display: grid;
+  gap: var(--space-lg);
+  margin-top: var(--space-2xl);
+}
+
+.pe-hub-chapter {
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.pe-hub-chapter:hover {
+  border-color: var(--color-cyan);
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+.pe-hub-chapter__number {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-yellow);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.pe-hub-chapter__title {
+  margin: var(--space-sm) 0 0;
+  font-size: var(--font-size-lg);
+  color: var(--color-cyan);
+}

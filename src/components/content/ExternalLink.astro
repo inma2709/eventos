@@ -1,0 +1,29 @@
+---
+interface Props {
+  href: string;
+  label: string;
+}
+
+const { href, label } = Astro.props;
+---
+
+<a href={href} class="external-link" target="_blank" rel="noopener noreferrer">
+  {label}
+  <span class="external-link__icon" aria-hidden="true">↗</span>
+  <span class="sr-only"> (enlace externo, nueva pestaña)</span>
+</a>
+
+<style>
+  .external-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-weight: var(--font-weight-medium);
+    text-decoration: underline;
+  }
+
+  .external-link__icon {
+    font-size: 0.85em;
+    opacity: 0.7;
+  }
+</style>

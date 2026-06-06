@@ -1,0 +1,14 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title = 'Atención' } = Astro.props;
+---
+
+<aside class="pe-box pe-box--warning" role="note" aria-labelledby="warning-heading">
+  <h3 class="pe-box__heading" id="warning-heading">{title}</h3>
+  <div class="pe-box__body">
+    <slot />
+  </div>
+</aside>

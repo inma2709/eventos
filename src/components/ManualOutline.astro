@@ -1,0 +1,109 @@
+---
+import type { ManualNode } from '../data/manual';
+
+interface Props {
+  node: ManualNode;
+}
+
+const { node } = Astro.props;
+
+if (!node.children.length && !node.bullets?.length) return null;
+---
+
+<section class="outline" aria-labelledby="outline-heading">
+  <h2 id="outline-heading" class="outline__heading">Contenido de esta sección</h2>
+
+  {node.children.length > 0 && (
+    <ol class="outline__list">
+      {node.children.map((child) => (
+        <li class="outline__item">
+          <a href={child.href} class="outline__link">
+            <span class="outline__number">{child.number}</span>
+            <span class="outline__title">{child.title}</span>
+          </a>
+          {child.bullets && child.bullets.length > 0 && (
+            <ul class="outline__bullets">
+              {child.bullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ol>
+  )}
+
+  {node.bullets && node.bullets.length > 0 && node.children.length === 0 && (
+    <ul class="outline__bullets outline__bullets--standalone">
+      {node.bullets.map((b) => (
+        <li>{b}</li>
+      ))}
+    </ul>
+  )}
+</section>
+
+<style>
+  .outline {
+    margin-bottom: var(--space-2xl);
+    padding: var(--space-lg);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .outline__heading {
+    margin: 0 0 var(--space-md);
+    font-size: var(--font-size-lg);
+    color: var(--color-cyan);
+  }
+
+  .outline__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .outline__item + .outline__item {
+    margin-top: var(--space-sm);
+  }
+
+  .outline__link {
+    display: flex;
+    gap: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: var(--color-text);
+    transition: background var(--transition-fast);
+  }
+
+  .outline__link:hover {
+    background: var(--color-surface);
+    color: var(--color-cyan);
+  }
+
+  .outline__number {
+    flex-shrink: 0;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-yellow);
+    min-width: 2.5rem;
+  }
+
+  .outline__title {
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
+  }
+
+  .outline__bullets {
+    margin: var(--space-xs) 0 0 var(--space-2xl);
+    padding-left: var(--space-lg);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+  }
+
+  .outline__bullets--standalone {
+    margin: 0;
+    padding-left: var(--space-xl);
+  }
+</style>

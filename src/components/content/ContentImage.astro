@@ -1,0 +1,35 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  width?: number;
+  height?: number;
+}
+
+const { src, alt, caption, width, height } = Astro.props;
+---
+
+<figure class="content-image">
+  <img src={src} alt={alt} width={width} height={height} loading="lazy" />
+  {caption && <figcaption class="content-image__caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .content-image {
+    margin: 0 0 var(--space-xl);
+  }
+
+  .content-image img {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+
+  .content-image__caption {
+    margin-top: var(--space-sm);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+</style>

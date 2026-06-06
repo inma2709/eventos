@@ -1,0 +1,23 @@
+---
+interface Props {
+  title: string;
+  variant?: 'remember' | 'know-more' | 'key-points' | 'intro' | 'info';
+}
+
+const { title, variant = 'info' } = Astro.props;
+
+const variantClass = {
+  remember: 'callout--remember',
+  'know-more': 'callout--know-more',
+  'key-points': 'callout--key-points',
+  intro: 'callout--intro',
+  info: 'callout--info',
+}[variant];
+---
+
+<aside class:list={['callout', variantClass]} role="note" aria-label={title}>
+  <p class="callout__title">{title}</p>
+  <div class="callout__body">
+    <slot />
+  </div>
+</aside>

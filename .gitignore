@@ -1,0 +1,30 @@
+# build output
+dist/
+
+# dependencies
+node_modules/
+
+# Astro
+.astro/
+
+# cache
+.cache/
+
+# logs
+npm-debug.log*
+
+# environment variables
+.env
+.env.*
+.env.production
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/

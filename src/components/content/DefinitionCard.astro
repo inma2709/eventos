@@ -1,0 +1,105 @@
+---
+interface Props {
+  term: string;
+  example: string;
+  icon?: string;
+}
+
+const { term, example, icon } = Astro.props;
+---
+
+<article class="def-card">
+  <header class="def-card__header">
+    {icon && <span class="def-card__icon" aria-hidden="true">{icon}</span>}
+    <h3 class="def-card__term">{term}</h3>
+  </header>
+  <div class="def-card__definition">
+    <slot />
+  </div>
+  <footer class="def-card__example">
+    <span class="def-card__example-label">Ejemplo</span>
+    <p>{example}</p>
+  </footer>
+</article>
+
+<style>
+  .def-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: var(--space-lg);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition:
+      border-color var(--transition-base),
+      box-shadow var(--transition-base);
+  }
+
+  .def-card:hover {
+    border-color: var(--color-cyan);
+    box-shadow: var(--shadow-glow-cyan);
+  }
+
+  .def-card__header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+  }
+
+  .def-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1.1rem;
+    background: var(--color-accent-cyan-soft);
+    border-radius: var(--radius-md);
+  }
+
+  .def-card__term {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    color: var(--color-cyan);
+    line-height: var(--line-height-tight);
+  }
+
+  .def-card__definition {
+    flex: 1;
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .def-card__definition :global(p) {
+    margin: 0;
+  }
+
+  .def-card__example {
+    margin-top: var(--space-lg);
+    padding-top: var(--space-md);
+    border-top: 1px dashed var(--color-border);
+  }
+
+  .def-card__example-label {
+    display: block;
+    margin-bottom: var(--space-xs);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-yellow);
+  }
+
+  .def-card__example p {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    font-style: italic;
+    line-height: var(--line-height-relaxed);
+  }
+</style>

@@ -1,0 +1,14 @@
+---
+interface Props {
+  term: string;
+}
+
+const { term } = Astro.props;
+---
+
+<div class="pe-box pe-box--concept" role="group" aria-labelledby={`concept-${term}`}>
+  <h4 class="pe-box__label" id={`concept-${term}`}>{term}</h4>
+  <div class="pe-box__body">
+    <slot />
+  </div>
+</div>

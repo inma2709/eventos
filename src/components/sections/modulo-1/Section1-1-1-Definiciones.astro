@@ -1,0 +1,209 @@
+---
+import LessonArticle from '../../LessonArticle.astro';
+import DefinitionCard from '../../content/DefinitionCard.astro';
+import ContentList from '../../content/ContentList.astro';
+import MediaSlot from '../../content/MediaSlot.astro';
+import HighlightBox from '../../content/HighlightBox.astro';
+---
+
+<LessonArticle>
+  <section class="content-section">
+    <h2>1.1.1 Definiciones</h2>
+
+    <div class="intro-block">
+      <p>
+        El propósito de este bloque es explicar cómo organizar un evento y conocer los diferentes tipos de actos que
+        existen.
+      </p>
+      <p>
+        Para que un acontecimiento sea un éxito la organización de eventos se encarga de gestionar todos los aspectos,
+        el alquiler de espacios, permisos, logísticas y seguridad.
+      </p>
+      <p>
+        Además, cuenta con una normativa llamada protocolo en la que se establecen unas reglas ceremoniales. El
+        protocolo es un conjunto de normas, procedimientos, maneras de actuar y vestir ante una serie de situaciones
+        como ceremonias y actos formales u oficiales. Su función es guiar o regular determinadas acciones para evitar
+        incidencias y facilitar respeto, integración y comunicación. Por otro lado, la organización de un evento es una
+        de las herramientas de relaciones públicas más delicada que existe. Por ese motivo se debe cuidar la imagen que
+        se transmite durante este.
+      </p>
+      <p class="intro-block__closing">
+        Lo más importante es que el evento se convierta en un buen recuerdo.
+      </p>
+    </div>
+
+    <h3>Glosario de conceptos clave</h3>
+    <p>
+      A continuación, cada término se presenta con su definición y un ejemplo aplicado. Domina este léxico antes de
+      planificar un acto: una palabra mal usada puede traducirse en un error de precedencia, de tratamiento o de
+      ceremonial.
+    </p>
+
+    <div class="definitions-grid" role="list">
+      <DefinitionCard
+        term="Protocolo"
+        icon="📋"
+        example="En la inauguración de un hospital, el protocolo fija quién corta la cinta, en qué orden intervienen las autoridades y dónde se sitúan en el escenario."
+      >
+        <p>
+          Conjunto de normas que regulan la organización, el ceremonial y las relaciones entre autoridades y
+          participantes en actos oficiales o institucionales. Incluye precedencias, tratamientos, orden de
+          intervención, seating y uso del espacio simbólico.
+        </p>
+      </DefinitionCard>
+
+      <DefinitionCard
+        term="Ceremonial"
+        icon="🎖"
+        example="En un acto de entrega de medallas, el ceremonial describe el momento del himno, el desfile de homenajeados y el gesto de imposición de la condecoración."
+      >
+        <p>
+          Parte visible y secuenciada del protocolo: rituales, gestos simbólicos, entradas, himnos, firmas,
+          entregas de premios o cortes de cinta. Da forma dramática al mensaje institucional.
+        </p>
+      </DefinitionCard>
+
+      <DefinitionCard
+        term="Etiqueta"
+        icon="🤝"
+        example="En una cena de empresa, la etiqueta indica cómo sentarse, usar la cubertería, mantener conversaciones adecuadas y saludar por orden de relevancia."
+      >
+        <p>
+          Normas de cortesía y comportamiento social en contextos formales: saludo, vestimenta, uso de la mesa,
+          conversación y trato personal. Complementa al protocolo en actos de menor rango institucional.
+        </p>
+      </DefinitionCard>
+
+      <DefinitionCard
+        term="Acto / evento"
+        icon="📅"
+        example="La presentación anual de resultados es un evento corporativo; el acto protocolario es la intervención del presidente y el photocall con autoridades."
+      >
+        <p>
+          Encuentro organizado con finalidad comunicativa, institucional, comercial o social. <em>Acto</em> enfatiza el
+          componente protocolario; <em>evento</em> incluye la dimensión logística y la experiencia del asistente.
+        </p>
+      </DefinitionCard>
+
+      <DefinitionCard
+        term="Precedencia"
+        icon="↕"
+        example="En un pleno con alcalde, delegado del Gobierno y rector, la precedencia determina quién abre el acto, el orden de palabra y la posición en la mesa presidencial."
+      >
+        <p>
+          Orden jerárquico que determina la posición, el orden de palabra y el lugar de honor de cada participante
+          según cargo, representación y normativa aplicable.
+        </p>
+      </DefinitionCard>
+
+      <DefinitionCard
+        term="Rango"
+        icon="★"
+        example="Un director general puede tener máximo rango en un acto empresarial, pero ceder precedencia a un ministro si este asiste como autoridad externa."
+      >
+        <p>
+          Nivel jerárquico o representativo de una persona o institución en un contexto determinado. El rango puede
+          variar según el acto: quien preside en uno puede no presidir en otro.
+        </p>
+      </DefinitionCard>
+
+      <DefinitionCard
+        term="Tratamiento"
+        icon="✉"
+        example="La invitación debe decir «Excelentísimo Señor Presidente de la Diputación» y el maestro de ceremonias debe usar el mismo tratamiento al presentarlo."
+      >
+        <p>
+          Forma verbal y escrita de dirigirse a una autoridad (<em>Excelentísimo Señor</em>, <em>Ilustrísima</em>,
+          <em>don/doña</em> en actos formales, etc.). Debe ser coherente en invitaciones, rótulos, presentaciones y
+          guion.
+        </p>
+      </DefinitionCard>
+
+      <DefinitionCard
+        term="Anfitrión"
+        icon="🏛"
+        example="En la apertura de curso universitario, el rector es el anfitrión: da la bienvenida, agradece la asistencia y cierra el acto con un mensaje institucional."
+      >
+        <p>
+          Máxima autoridad de quien convoca el acto. Acoge simbólicamente a los asistentes y marca el tono
+          institucional. No debe confundirse con el organizador (ver <a href="/modulo-1/1-2-claves-protocolarias-de-un-evento/1-2-2-componentes-principales">1.2.2</a>).
+        </p>
+      </DefinitionCard>
+
+      <DefinitionCard
+        term="Organizador"
+        icon="⚙"
+        example="La agencia que monta el escenario, coordina proveedores y controla los tiempos actúa como organizadora; el CEO que da la bienvenida es el anfitrión."
+      >
+        <p>
+          Responsable de la planificación y ejecución técnica del acto. Puede permanecer fuera del foco público si no
+          ostenta simultáneamente la representación institucional del anfitrión.
+        </p>
+      </DefinitionCard>
+    </div>
+
+    <MediaSlot
+      type="video"
+      label="Vídeo complementario"
+      videoId="XkoiWVgxtWY"
+      title="Programa para un evento exitoso — Hola Planeadores"
+      caption="Cómo elaborar el programa de un acto de forma ordenada."
+      externalUrl="https://www.youtube.com/watch?v=XkoiWVgxtWY"
+      externalLinkLabel="YouTube"
+    />
+
+    <HighlightBox title="Resumen del vídeo" variant="info">
+      <p>
+        En este vídeo de <strong>Hola Planeadores</strong> (Génesis Fuenmayor) se explica cómo diseñar el
+        <strong>programa de un evento</strong> de manera sencilla: qué debe incluir, cómo ordenar las fases del acto y
+        qué papel cumple el protocolo para que la jornada transcurra sin contratiempos. Complementa las definiciones
+        anteriores al mostrar cómo pasar del concepto teórico a una estructura práctica — cronograma, momentos clave y
+        coordinación — orientada a que el acontecimiento deje un buen recuerdo y una imagen cuidada.
+      </p>
+    </HighlightBox>
+
+    <ContentList title="Glosario mínimo para memorizar">
+      <li>Protocolo = normas + orden simbólico</li>
+      <li>Ceremonial = secuencia visible del acto</li>
+      <li>Precedencia = quién va antes y dónde se sienta</li>
+      <li>Tratamiento = forma correcta de nombrar a cada autoridad</li>
+    </ContentList>
+  </section>
+</LessonArticle>
+
+<style>
+  .intro-block {
+    margin-bottom: var(--space-2xl);
+    padding: var(--space-lg);
+    background: var(--color-bg-alt);
+    border-left: 3px solid var(--color-cyan);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  }
+
+  .intro-block p {
+    margin: 0 0 var(--space-md);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .intro-block p:last-child {
+    margin-bottom: 0;
+  }
+
+  .intro-block__closing {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-white);
+  }
+
+  .definitions-grid {
+    display: grid;
+    gap: var(--space-lg);
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    margin: var(--space-xl) 0 var(--space-2xl);
+  }
+
+  @media (min-width: 1100px) {
+    .definitions-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

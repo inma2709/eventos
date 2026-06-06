@@ -1,0 +1,52 @@
+---
+import LessonArticle from '../../LessonArticle.astro';
+import TopicMap from '../../TopicMap.astro';
+import HighlightBox from '../../content/HighlightBox.astro';
+import CTAButton from '../../content/CTAButton.astro';
+---
+
+<LessonArticle>
+  <section class="content-section">
+    <h2>Presentación del Módulo 1</h2>
+    <p>
+      El <strong>Módulo 1</strong> introduce el protocolo aplicado a la organización de eventos. Es la base conceptual
+      sobre la que se construyen la planificación (Módulo 2), los tipos de actos (Módulo 3), la comunicación
+      (Módulos 4 y 5) y la seguridad (Módulo 6).
+    </p>
+    <p>Al finalizar este tema serás capaz de:</p>
+    <ul>
+      <li>Definir conceptos protocolarios y aplicarlos con precisión.</li>
+      <li>Justificar la necesidad del protocolo en entornos institucionales y corporativos actuales.</li>
+      <li>Identificar roles, precedencias y componentes de un acto.</li>
+      <li>Redactar un briefing y un marco de objetivos coherente con la imagen de la organización.</li>
+    </ul>
+  </section>
+
+  <TopicMap
+    title="Estructura del Módulo 1"
+    items={[
+      {
+        number: '1.1',
+        title: 'Introducción al protocolo',
+        href: '/modulo-1/1-1-introduccion-al-protocolo',
+        description: 'Definiciones, funciones, tipos de actos, normativa y gabinete de protocolo.',
+      },
+      {
+        number: '1.2',
+        title: 'Claves protocolarias de un evento',
+        href: '/modulo-1/1-2-claves-protocolarias-de-un-evento',
+        description: 'Objetivos, roles del acto, presencia escénica y actividad práctica.',
+      },
+    ]}
+  />
+
+  <HighlightBox title="Orden de estudio recomendado" variant="tip">
+    <p>
+      Sigue la secuencia <strong>1.1 → 1.2</strong> y, dentro de cada bloque, los apartados en el orden del índice
+      lateral. Cada página enlaza con la siguiente para facilitar el recorrido.
+    </p>
+    <p style="margin: var(--space-md) 0 0;">
+      <CTAButton href="/modulo-1/1-1-introduccion-al-protocolo" label="Empezar por el apartado 1.1" />
+    </p>
+  </HighlightBox>
+</LessonArticle>

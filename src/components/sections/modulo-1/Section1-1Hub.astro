@@ -1,0 +1,63 @@
+---
+import LessonArticle from '../../LessonArticle.astro';
+import TopicMap from '../../TopicMap.astro';
+import HighlightBox from '../../content/HighlightBox.astro';
+import CTAButton from '../../content/CTAButton.astro';
+---
+
+<LessonArticle>
+  <section class="content-section">
+    <h2>1.1 Introducción al protocolo</h2>
+    <p>
+      El protocolo es el conjunto de normas, usos y ceremoniales que ordenan la conducta en actos oficiales e
+      institucionales. En la organización de eventos no es un adorno: garantiza <strong>previsibilidad, respeto
+      institucional, seguridad y coherencia simbólica</strong>.
+    </p>
+    <p>
+      En este bloque conocerás las definiciones esenciales, por qué el protocolo sigue siendo imprescindible, cómo
+      se clasifican los actos, qué marco normativo conviene tener presente y cómo funciona un gabinete de protocolo.
+    </p>
+  </section>
+
+  <TopicMap
+    items={[
+      {
+        number: '1.1.1',
+        title: 'Definiciones',
+        href: '/modulo-1/1-1-introduccion-al-protocolo/1-1-1-definiciones',
+        description: 'Protocolo, ceremonial, etiqueta, precedencia, tratamiento y acto.',
+      },
+      {
+        number: '1.1.2',
+        title: 'Funciones y necesidad del protocolo en la actualidad',
+        href: '/modulo-1/1-1-introduccion-al-protocolo/1-1-2-funciones-y-necesidad-del-protocolo-en-la-actualid',
+        description: 'Sorpresa, novedad, originalidad, ROI y valor estratégico del evento.',
+      },
+      {
+        number: '1.1.3',
+        title: 'Clasificación de los distintos tipos de actos',
+        href: '/modulo-1/1-1-introduccion-al-protocolo/1-1-3-clasificacion-de-los-distintos-tipos-de-actos',
+        description: 'Criterios para tipificar actos oficiales, corporativos y sociales.',
+      },
+      {
+        number: '1.1.4',
+        title: 'Legislación y normativa protocolaria',
+        href: '/modulo-1/1-1-introduccion-al-protocolo/1-1-4-legislacion-y-normativa-protocolaria',
+        description: 'Marco español, precedencias oficiales y normas transversales.',
+      },
+      {
+        number: '1.1.5',
+        title: 'Gabinete de protocolo',
+        href: '/modulo-1/1-1-introduccion-al-protocolo/1-1-5-gabinete-de-protocolo',
+        description: 'Funciones, briefing, gestión de crisis y coordinación institucional.',
+      },
+    ]}
+  />
+
+  <HighlightBox title="Siguiente paso" variant="info">
+    <p>Comienza por las definiciones (1.1.1) para disponer de un vocabulario común en el resto del manual.</p>
+    <p style="margin: var(--space-md) 0 0;">
+      <CTAButton href="/modulo-1/1-1-introduccion-al-protocolo/1-1-1-definiciones" label="Ir a 1.1.1 Definiciones" />
+    </p>
+  </HighlightBox>
+</LessonArticle>

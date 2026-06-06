@@ -1,0 +1,55 @@
+---
+interface Props {
+  src: string;
+  title: string;
+  allowFullscreen?: boolean;
+}
+
+const { src, title, allowFullscreen = true } = Astro.props;
+---
+
+<figure class="iframe-embed">
+  <div class="iframe-embed__wrapper">
+    <iframe
+      src={src}
+      title={title}
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+      allowfullscreen={allowFullscreen}
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+    ></iframe>
+  </div>
+  <figcaption class="iframe-embed__caption">{title}</figcaption>
+</figure>
+
+<style>
+  .iframe-embed {
+    margin: 0 0 var(--space-xl);
+  }
+
+  .iframe-embed__wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-primary-dark);
+    box-shadow: var(--shadow-md);
+  }
+
+  .iframe-embed__wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .iframe-embed__caption {
+    margin-top: var(--space-sm);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+</style>

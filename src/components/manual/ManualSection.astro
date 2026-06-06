@@ -1,0 +1,34 @@
+---
+import type { ManualPageContent } from '../../types/manual-content';
+import LessonArticle from '../LessonArticle.astro';
+import ManualContentRenderer from './ManualContentRenderer.astro';
+import '../../styles/manual.css';
+
+interface Props {
+  content: ManualPageContent;
+}
+
+const { content } = Astro.props;
+const hasToc = content.toc.length > 0;
+---
+
+<LessonArticle class="manual-section">
+  {hasToc && (
+    <nav class="manual-toc" aria-labelledby="manual-toc-heading">
+      <h2 id="manual-toc-heading" class="manual-toc__heading">En esta página</h2>
+      <ol class="manual-toc__list">
+        {content.toc.map((item) => (
+          <li>
+            <a href={`#${item.id}`} class="manual-toc__link">
+              {item.title}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )}
+
+  <div class="manual-body">
+    <ManualContentRenderer blocks={content.blocks} />
+  </div>
+</LessonArticle>

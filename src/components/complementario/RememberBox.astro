@@ -1,0 +1,14 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title = 'Qué debes recordar' } = Astro.props;
+---
+
+<aside class="pe-box pe-box--remember" role="note" aria-labelledby="remember-heading">
+  <h3 class="pe-box__heading" id="remember-heading">{title}</h3>
+  <div class="pe-box__body">
+    <slot />
+  </div>
+</aside>

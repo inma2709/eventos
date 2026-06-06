@@ -1,0 +1,163 @@
+---
+import VideoEmbed from './VideoEmbed.astro';
+import IframeEmbed from './IframeEmbed.astro';
+import ContentImage from './ContentImage.astro';
+import ExternalLink from './ExternalLink.astro';
+
+interface Props {
+  type: 'video' | 'image';
+  label: string;
+  title: string;
+  /** ID de YouTube (vídeo embebido). */
+  videoId?: string;
+  /** URL del reproductor iframe (p. ej. Canal UNED). */
+  embedUrl?: string;
+  /** Enlace externo si el embed no carga (opcional). */
+  externalUrl?: string;
+  externalLinkLabel?: string;
+  src?: string;
+  alt?: string;
+  caption?: string;
+}
+
+const {
+  type,
+  label,
+  title,
+  videoId,
+  embedUrl,
+  externalUrl,
+  externalLinkLabel = 'el sitio original',
+  src,
+  alt = '',
+  caption,
+} = Astro.props;
+const hasVideo = Boolean(videoId || embedUrl);
+const hasMedia = type === 'video' ? hasVideo : Boolean(src);
+---
+
+<figure class="media-slot" data-type={type}>
+  <p class="media-slot__label">{label}</p>
+
+  {type === 'video' && videoId ? (
+    <VideoEmbed videoId={videoId} title={title} />
+  ) : type === 'video' && embedUrl ? (
+    <IframeEmbed src={embedUrl} title={title} />
+  ) : type === 'image' && src ? (
+    <ContentImage src={src} alt={alt} caption={caption ?? title} />
+  ) : (
+    <div class="media-slot__placeholder" role="img" aria-label={`Espacio reservado: ${title}`}>
+      <div class="media-slot__placeholder-inner">
+        {type === 'video' ? (
+          <span class="media-slot__icon" aria-hidden="true">▶</span>
+        ) : (
+          <span class="media-slot__icon" aria-hidden="true">🖼</span>
+        )}
+        <p class="media-slot__placeholder-title">{title}</p>
+        <p class="media-slot__placeholder-hint">
+          {type === 'video'
+            ? 'Indica videoId (YouTube) o embedUrl (iframe) en MediaSlot.'
+            : 'Añade la imagen en /public y la ruta en MediaSlot (prop src).'}
+        </p>
+      </div>
+    </div>
+  )}
+
+  {caption && hasMedia && <figcaption class="media-slot__caption">{caption}</figcaption>}
+
+  {externalUrl && type === 'video' && hasVideo && (
+    <p class="media-slot__external">
+      Si el vídeo no se reproduce aquí, ábrelo en
+      <ExternalLink href={externalUrl} label={externalLinkLabel} />.
+    </p>
+  )}
+</figure>
+
+<style>
+  .media-slot {
+    margin: 0 0 var(--space-2xl);
+  }
+
+  .media-slot__label {
+    margin: 0 0 var(--space-sm);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-yellow);
+  }
+
+  .media-slot__placeholder {
+    aspect-ratio: 16 / 9;
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-alt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .media-slot[data-type='image'] .media-slot__placeholder {
+    aspect-ratio: 4 / 3;
+  }
+
+  .media-slot__placeholder::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-syntax);
+    opacity: 0.5;
+  }
+
+  .media-slot__placeholder-inner {
+    text-align: center;
+    padding: var(--space-xl);
+    max-width: 28rem;
+  }
+
+  .media-slot__icon {
+    display: block;
+    font-size: 2rem;
+    margin-bottom: var(--space-md);
+    opacity: 0.5;
+  }
+
+  .media-slot__placeholder-title {
+    margin: 0 0 var(--space-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-cyan);
+    font-size: var(--font-size-base);
+  }
+
+  .media-slot__placeholder-hint {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .media-slot__caption {
+    margin-top: var(--space-sm);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+
+  .media-slot__external {
+    margin: var(--space-md) 0 0;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+
+  .media-slot :global(.video-embed),
+  .media-slot :global(.iframe-embed),
+  .media-slot :global(.content-image) {
+    margin-bottom: 0;
+  }
+</style>

@@ -1,0 +1,235 @@
+---
+import Header from '../components/Header.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Footer from '../components/Footer.astro';
+import { courseInfo } from '../data/course';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  unitLabel?: string;
+}
+
+const {
+  title,
+  description = courseInfo.description,
+  unitLabel,
+} = Astro.props;
+
+const fullTitle = `${title} | ${courseInfo.title}`;
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="es" class="theme-editor">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#1e1e1e" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <title>{fullTitle}</title>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <div class="app" id="app">
+      <Header onMenuToggle="sidebar-toggle" />
+      <Sidebar currentPath={currentPath} />
+
+      <button
+        type="button"
+        class="sidebar-reopen"
+        id="sidebar-reopen"
+        hidden
+        aria-label="Mostrar menú lateral"
+      >
+        <span aria-hidden="true">☰</span>
+        <span>Menú</span>
+      </button>
+
+      <div class="app__body">
+        <main id="main-content" class="main" tabindex="-1">
+          {unitLabel && (
+            <p class="main__breadcrumb" aria-label="Unidad actual">{unitLabel}</p>
+          )}
+          <slot />
+        </main>
+        <Footer />
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="presentation-exit"
+      id="exit-presentation"
+      hidden
+      aria-label="Salir del modo proyección"
+    >
+      <span aria-hidden="true">✕</span>
+      Salir de proyección
+    </button>
+  </body>
+</html>
+
+<script>
+  import '../scripts/course-layout.ts';
+</script>
+
+<style is:global>
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: var(--space-md);
+    z-index: 9999;
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-pink);
+    color: var(--color-on-accent);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: top var(--transition-fast);
+  }
+
+  .skip-link:focus {
+    top: var(--space-md);
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .app__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    min-height: calc(100vh - var(--header-height));
+    transition: margin-left var(--transition-base);
+  }
+
+  body.sidebar-collapsed .app__body {
+    margin-left: 0;
+  }
+
+  .main {
+    flex: 1;
+    max-width: var(--content-max-width);
+    width: 100%;
+    margin: 0 auto;
+    padding: var(--space-2xl) var(--space-xl);
+    transition: max-width var(--transition-base), padding var(--transition-base);
+  }
+
+  body.sidebar-collapsed .main {
+    max-width: min(1100px, 96vw);
+  }
+
+  /* Pestaña para volver a abrir el menú */
+  .sidebar-reopen {
+    position: fixed;
+    top: calc(var(--header-height) + var(--space-lg));
+    left: 0;
+    z-index: calc(var(--z-sidebar) + 1);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-border);
+    border-left: none;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    background: var(--color-surface);
+    color: var(--color-cyan);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: background var(--transition-fast), color var(--transition-fast);
+  }
+
+  .sidebar-reopen:hover {
+    background: var(--color-accent-cyan-soft);
+    color: var(--color-pink);
+  }
+
+  .sidebar-reopen[hidden] {
+    display: none !important;
+  }
+
+  /* Modo proyección: solo contenido a pantalla completa */
+  body.presentation-mode .header,
+  body.presentation-mode .footer,
+  body.presentation-mode .sidebar-reopen,
+  body.presentation-mode .skip-link {
+    display: none !important;
+  }
+
+  body.presentation-mode .app__body {
+    margin-left: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  body.presentation-mode .main {
+    max-width: min(1200px, 94vw);
+    padding: var(--space-3xl) var(--space-2xl);
+  }
+
+  .presentation-exit {
+    position: fixed;
+    bottom: var(--space-lg);
+    right: var(--space-lg);
+    z-index: 9998;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-lg);
+    border: none;
+    border-radius: var(--radius-lg);
+    background: var(--color-pink);
+    color: var(--color-on-accent);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    box-shadow: var(--shadow-glow-pink), var(--shadow-lg);
+    transition: transform var(--transition-fast), background var(--transition-fast);
+  }
+
+  .presentation-exit:hover {
+    background: var(--color-pink-hover);
+    transform: scale(1.02);
+  }
+
+  .presentation-exit[hidden] {
+    display: none !important;
+  }
+
+  .main__breadcrumb {
+    margin: 0 0 var(--space-md);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-yellow);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 768px) {
+    .app__body {
+      margin-left: 0;
+    }
+
+    .main {
+      padding: var(--space-xl) var(--space-lg);
+    }
+  }
+</style>

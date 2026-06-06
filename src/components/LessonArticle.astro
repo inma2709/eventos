@@ -1,0 +1,13 @@
+---
+import '../styles/lesson.css';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<article class:list={['lesson', className]}>
+  <slot />
+</article>

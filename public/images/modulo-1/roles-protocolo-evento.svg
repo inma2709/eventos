@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" rx="12" fill="#252526"/>
+  <text x="400" y="36" text-anchor="middle" fill="#4fc1ff" font-family="system-ui,sans-serif" font-size="18" font-weight="600">Mapa de roles en un acto protocolario</text>
+  <!-- Escenario -->
+  <rect x="280" y="70" width="240" height="50" rx="6" fill="#333337" stroke="#4fc1ff" stroke-width="2"/>
+  <text x="400" y="102" text-anchor="middle" fill="#ccc" font-family="system-ui,sans-serif" font-size="13">Escenario / Mesa de autoridades</text>
+  <!-- Anfitri�n -->
+  <rect x="340" y="140" width="120" height="44" rx="6" fill="rgba(255,121,198,0.2)" stroke="#ff79c6" stroke-width="2"/>
+  <text x="400" y="167" text-anchor="middle" fill="#ff79c6" font-family="system-ui,sans-serif" font-size="12" font-weight="600">Anfitri�n</text>
+  <!-- Invitado honor -->
+  <rect x="200" y="140" width="120" height="44" rx="6" fill="rgba(255,215,0,0.15)" stroke="#ffd700" stroke-width="2"/>
+  <text x="260" y="160" text-anchor="middle" fill="#ffd700" font-family="system-ui,sans-serif" font-size="11" font-weight="600">Invitado</text>
+  <text x="260" y="175" text-anchor="middle" fill="#ffd700" font-family="system-ui,sans-serif" font-size="11" font-weight="600">de honor</text>
+  <!-- Organizador -->
+  <rect x="60" y="220" width="130" height="50" rx="6" fill="rgba(79,193,255,0.15)" stroke="#4fc1ff" stroke-width="2"/>
+  <text x="125" y="250" text-anchor="middle" fill="#4fc1ff" font-family="system-ui,sans-serif" font-size="12" font-weight="600">Organizador</text>
+  <!-- Promotor -->
+  <rect x="610" y="220" width="130" height="50" rx="6" fill="rgba(79,193,255,0.1)" stroke="#4fc1ff" stroke-width="1.5" stroke-dasharray="4"/>
+  <text x="675" y="250" text-anchor="middle" fill="#4fc1ff" font-family="system-ui,sans-serif" font-size="12" font-weight="600">Promotor</text>
+  <!-- Patrocinador -->
+  <rect x="320" y="400" width="160" height="50" rx="6" fill="rgba(255,215,0,0.1)" stroke="#ffd700" stroke-width="1.5"/>
+  <text x="400" y="430" text-anchor="middle" fill="#ffd700" font-family="system-ui,sans-serif" font-size="12" font-weight="600">Patrocinador</text>
+  <!-- P�blico -->
+  <ellipse cx="400" cy="300" rx="200" ry="70" fill="#1e1e1e" stroke="#3e3e42" stroke-width="1"/>
+  <text x="400" y="305" text-anchor="middle" fill="#858585" font-family="system-ui,sans-serif" font-size="13">Asistentes / Prensa</text>
+  <!-- Flechas -->
+  <path d="M125 220 L200 185" stroke="#4fc1ff" stroke-width="1" opacity="0.5"/>
+  <path d="M675 220 L560 185" stroke="#4fc1ff" stroke-width="1" opacity="0.5"/>
+  <path d="M400 400 L400 350" stroke="#ffd700" stroke-width="1" opacity="0.5"/>
+</svg>

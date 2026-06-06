@@ -1,0 +1,86 @@
+---
+import CourseLayout from '../layouts/CourseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ManualBreadcrumb from '../components/ManualBreadcrumb.astro';
+import ManualOutline from '../components/ManualOutline.astro';
+import ManualNav from '../components/ManualNav.astro';
+import { manualFlat, type ManualNode } from '../data/manual';
+import { getManualContent } from '../data/manual-content';
+import ManualSection from '../components/manual/ManualSection.astro';
+
+export function getStaticPaths() {
+  return manualFlat.map((node) => ({
+    params: { slug: node.path },
+    props: { node },
+  }));
+}
+
+interface Props {
+  node: ManualNode;
+}
+
+const { node } = Astro.props;
+
+const unitLabel =
+  node.depth === 0
+    ? `Módulo ${node.moduleNumber}`
+    : `Módulo ${node.moduleNumber} · ${node.number}`;
+
+const pageContent = getManualContent(node.path);
+const hasCustomContent = Boolean(pageContent);
+---
+
+<CourseLayout
+  title={`${node.number} ${node.title}`}
+  description={`${node.number} — ${node.title}. Manual de organización de eventos y protocolo.`}
+  unitLabel={unitLabel}
+>
+  <ManualBreadcrumb node={node} />
+
+  <PageHero title={`${node.number}. ${node.title}`} />
+
+  {!hasCustomContent && <ManualOutline node={node} />}
+
+  {hasCustomContent ? (
+    <ManualSection content={pageContent!} />
+  ) : (
+    <>
+      {node.bullets && node.bullets.length > 0 && (
+        <section class="content-section" aria-labelledby="topics-heading">
+          <h2 id="topics-heading">Temas de esta sección</h2>
+          <ul class="topic-list">
+            {node.bullets.map((topic) => (
+              <li>{topic}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section class="content-section placeholder-box" aria-label="Contenido de la lección">
+        <p>
+          <strong>Contenido pendiente — {node.number}</strong><br />
+          Aquí se añadirá el material formativo de «{node.title}».
+        </p>
+      </section>
+    </>
+  )}
+
+  <ManualNav node={node} />
+</CourseLayout>
+
+<style>
+  .topic-list {
+    margin: 0;
+    padding-left: var(--space-xl);
+    color: var(--color-text);
+  }
+
+  .topic-list li {
+    margin-bottom: var(--space-sm);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .topic-list li::marker {
+    color: var(--color-cyan);
+  }
+</style>

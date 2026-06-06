@@ -1,0 +1,65 @@
+---
+import LessonArticle from '../../LessonArticle.astro';
+import TopicMap from '../../TopicMap.astro';
+import MediaSlot from '../../content/MediaSlot.astro';
+import HighlightBox from '../../content/HighlightBox.astro';
+import CTAButton from '../../content/CTAButton.astro';
+---
+
+<LessonArticle>
+  <section class="content-section">
+    <h2>1.2 Claves protocolarias de un evento</h2>
+    <p>
+      Tras los fundamentos del <a href="/modulo-1/1-1-introduccion-al-protocolo">apartado 1.1</a>, aquí aplicamos el
+      protocolo al diseño del acto. Antes de reservar un espacio o enviar invitaciones, el evento necesita
+      <strong>sentido, jerarquía y coherencia</strong>.
+    </p>
+    <p>
+      Trabajarás el triángulo esencial: <strong>objetivos y filosofía</strong> → <strong>roles y responsabilidades</strong>
+      → <strong>presencia y escenografía</strong>.
+    </p>
+  </section>
+
+  <MediaSlot
+    type="video"
+    label="Vídeo 1"
+    videoId="0NAznGqo9EI"
+    title="Introducción a las claves protocolarias de un evento"
+    caption="Visión general: del propósito del acto a la experiencia del asistente."
+    externalUrl="https://www.youtube.com/watch?v=0NAznGqo9EI"
+    externalLinkLabel="YouTube"
+  />
+
+  <TopicMap
+    items={[
+      {
+        number: '1.2.1',
+        title: 'Objetivos y filosofía del acto',
+        href: '/modulo-1/1-2-claves-protocolarias-de-un-evento/1-2-1-objetivos-y-filosofia-del-acto',
+        description: 'Propósito medible y tono emocional del acto.',
+      },
+      {
+        number: '1.2.2',
+        title: 'Componentes principales',
+        href: '/modulo-1/1-2-claves-protocolarias-de-un-evento/1-2-2-componentes-principales',
+        description: 'Organizador, anfitrión, invitado de honor, patrocinador y promotor.',
+      },
+      {
+        number: '1.2.3',
+        title: 'La presencia del acto: tipos',
+        href: '/modulo-1/1-2-claves-protocolarias-de-un-evento/1-2-3-la-presencia-del-acto-tipos',
+        description: 'Modelos de acto y coherencia escénica.',
+      },
+    ]}
+  />
+
+  <HighlightBox title="Actividad práctica" variant="tip">
+    <p>
+      La actividad «Quién es quién en mi acto» se realiza al completar el apartado <strong>1.2.2</strong>, una vez
+      dominados los cinco roles.
+    </p>
+    <p style="margin: var(--space-md) 0 0;">
+      <CTAButton href="/modulo-1/1-2-claves-protocolarias-de-un-evento/1-2-1-objetivos-y-filosofia-del-acto" label="Ir a 1.2.1" />
+    </p>
+  </HighlightBox>
+</LessonArticle>

@@ -1,0 +1,136 @@
+---
+import CourseLayout from '../layouts/CourseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContentImage from '../components/content/ContentImage.astro';
+import { manualMeta, getModuleNodes } from '../data/manual';
+
+const modules = getModuleNodes();
+---
+
+<CourseLayout title="Inicio" description={manualMeta.description}>
+  <PageHero
+    title={manualMeta.title}
+    description={manualMeta.description}
+  />
+
+  <figure class="cover-visual">
+    <ContentImage
+      src="/1.png"
+      alt="Portada del manual online de organización de eventos y protocolo"
+      caption="Manual online: Organización de Eventos y Protocolo"
+    />
+  </figure>
+
+  <section class="content-section" aria-labelledby="modules-heading">
+    <h2 id="modules-heading">Módulos del manual</h2>
+    <p class="intro-text">
+      Navega por el índice lateral o entra directamente en cada módulo. El manual consta de
+      {modules.length} módulos con todas las secciones y apartados del programa formativo.
+    </p>
+
+    <div class="module-grid">
+      {modules.map((mod) => (
+        <a href={mod.href} class="module-card">
+          <span class="module-card__number">Módulo {mod.number}</span>
+          <h3 class="module-card__title">{mod.title}</h3>
+          <span class="module-card__meta">
+            {mod.children.length} apartados principales
+          </span>
+          <span class="module-card__cta">Abrir módulo →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="content-section placeholder-box" aria-label="Presentación del manual">
+    <p>
+      <strong>Contenido pendiente.</strong><br />
+      Aquí se insertará la presentación del manual: objetivos, metodología y recursos generales.
+    </p>
+  </section>
+</CourseLayout>
+
+<style>
+  .cover-visual {
+    margin: 0 0 var(--space-2xl);
+  }
+
+  .cover-visual :global(.content-image) {
+    margin-bottom: 0;
+  }
+
+  .cover-visual :global(.content-image img) {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg), var(--shadow-glow-cyan);
+  }
+
+  .intro-text {
+    margin-bottom: var(--space-xl);
+    color: var(--color-text-muted);
+    max-width: 65ch;
+  }
+
+  .module-grid {
+    display: grid;
+    gap: var(--space-lg);
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    margin-bottom: var(--space-2xl);
+  }
+
+  .module-card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-xl);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  }
+
+  .module-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glow-pink);
+    border-color: var(--color-pink);
+    color: inherit;
+  }
+
+  .module-card__number {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-yellow);
+    margin-bottom: var(--space-sm);
+  }
+
+  .module-card__title {
+    flex: 1;
+    margin: 0 0 var(--space-md);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+    color: var(--color-white);
+  }
+
+  .module-card__meta {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-lg);
+  }
+
+  .module-card__cta {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-cyan);
+  }
+
+  .module-card:hover .module-card__cta {
+    color: var(--color-pink);
+  }
+</style>

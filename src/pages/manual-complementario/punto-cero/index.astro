@@ -1,0 +1,78 @@
+---
+import ComplementarioCeroLayout from '../../../layouts/ComplementarioCeroLayout.astro';
+import ComplementarioCeroBreadcrumb from '../../../components/complementario/ComplementarioCeroBreadcrumb.astro';
+import PageHero from '../../../components/PageHero.astro';
+import LibroBlancoSection from '../../../components/complementario/LibroBlancoSection.astro';
+import ChapterNavigationCero from '../../../components/complementario/ChapterNavigationCero.astro';
+import { extraCeroHub, extraCeroChapters } from '../../../data/punto-cero/nav';
+import { getPuntoCeroContent } from '../../../data/punto-cero/content';
+import { puntoCeroMeta } from '../../../data/punto-cero/tree';
+import '../../../styles/complementario.css';
+
+const node = extraCeroHub;
+const pageContent = getPuntoCeroContent(puntoCeroMeta.basePath)!;
+---
+
+<ComplementarioCeroLayout
+  title={puntoCeroMeta.title}
+  description={puntoCeroMeta.description}
+  unitLabel="Punto Cero"
+>
+  <ComplementarioCeroBreadcrumb node={node} />
+
+  <PageHero
+    title={puntoCeroMeta.title}
+    description={puntoCeroMeta.subtitle}
+  />
+
+  <div class="pe-hub-meta">
+    <p><strong>Autoría:</strong> {puntoCeroMeta.authors}</p>
+    <p><strong>Nivel:</strong> Universitario / formación profesional superior.</p>
+    <p><strong>Lección:</strong> <a href="/manual-complementario/punto-cero/leccion">¿Qué es un evento? Tipologías, características y análisis profesional de eventos reales</a> — 10 apartados con difusión digital, casos prácticos, actividad guiada y práctica de investigación.</p>
+    <p><strong>Actividades prácticas de difusión (apartado 7):</strong>
+      <a href="/manual-complementario/punto-cero/leccion/difusion-caso-practico-carrera-solidaria">Caso práctico carrera solidaria</a>,
+      <a href="/manual-complementario/punto-cero/leccion/difusion-actividad-practica-campana">Actividad práctica de campaña</a>,
+      <a href="/manual-complementario/punto-cero/leccion/difusion-proyecto-final">Proyecto final de difusión</a>.
+    </p>
+    <p><strong>Plantilla del entregable:</strong> <a href="/templates/punto-cero/informe-analisis-eventos.html" target="_blank" rel="noopener noreferrer">Informe de análisis de eventos reales</a> (descargable / imprimible en PDF).</p>
+  </div>
+
+  <LibroBlancoSection content={pageContent} />
+
+  <section class="pe-hub-chapters" aria-labelledby="chapters-heading">
+    <h2 id="chapters-heading">Apartados de la lección</h2>
+    {extraCeroChapters.map((chapter) => (
+      <>
+        <a href={chapter.href} class="pe-hub-chapter">
+          <span class="pe-hub-chapter__number">Lección {chapter.number}</span>
+          <p class="pe-hub-chapter__title">{chapter.title}</p>
+        </a>
+        {chapter.children.map((section) => (
+          <a href={section.href} class="pe-hub-chapter pe-hub-chapter--section">
+            <span class="pe-hub-chapter__number">Apartado {section.number}</span>
+            <p class="pe-hub-chapter__title">{section.title}</p>
+          </a>
+        ))}
+      </>
+    ))}
+  </section>
+
+  <ChapterNavigationCero node={node} />
+</ComplementarioCeroLayout>
+
+<style>
+  .pe-hub-chapter--section {
+    margin-left: var(--space-lg);
+    border-style: dashed;
+    font-size: var(--font-size-sm);
+  }
+
+  .pe-hub-meta a {
+    color: var(--color-cyan);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .pe-hub-meta a:hover {
+    color: var(--color-pink);
+  }
+</style>

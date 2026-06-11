@@ -1,0 +1,77 @@
+---
+import Complementario2Layout from '../../../layouts/Complementario2Layout.astro';
+import Complementario2Breadcrumb from '../../../components/complementario/Complementario2Breadcrumb.astro';
+import Complementario2Outline from '../../../components/complementario/Complementario2Outline.astro';
+import PageHero from '../../../components/PageHero.astro';
+import LibroBlancoSection from '../../../components/complementario/LibroBlancoSection.astro';
+import ProyectoFinalSection from '../../../components/complementario/ProyectoFinalSection.astro';
+import ChapterNavigation2 from '../../../components/complementario/ChapterNavigation2.astro';
+import { extra2Flat, type ExtraNavNode } from '../../../data/punto-extra-2/nav';
+import { getPuntoExtra2Content } from '../../../data/punto-extra-2/content';
+import { getProyectoFinalContent, isProyectoFinalPath } from '../../../data/punto-extra-2/content-proyecto-final';
+import { puntoExtra2Meta } from '../../../data/punto-extra-2/tree';
+
+export function getStaticPaths() {
+  const childNodes = extra2Flat.filter((n) => n.path !== puntoExtra2Meta.basePath);
+
+  return childNodes.map((node) => {
+    const slug = node.path.replace(`${puntoExtra2Meta.basePath}/`, '');
+    return {
+      params: { slug },
+      props: { node },
+    };
+  });
+}
+
+interface Props {
+  node: ExtraNavNode;
+}
+
+const { node } = Astro.props;
+
+const isProyectoFinal = isProyectoFinalPath(node.path);
+
+const unitLabel = isProyectoFinal
+  ? node.path === `${puntoExtra2Meta.basePath}/proyecto-final`
+    ? 'Proyecto Final'
+    : `Proyecto Final · ${node.number}`
+  : node.depth === 1 && /^\d+$/.test(node.number)
+    ? `Capítulo ${node.chapterNumber}`
+    : node.depth === 1
+      ? node.title
+      : `Capítulo ${node.chapterNumber} · ${node.number}`;
+
+const proyectoContent = isProyectoFinal ? getProyectoFinalContent(node.path) : undefined;
+const libroContent = !isProyectoFinal ? getPuntoExtra2Content(node.path) : undefined;
+const hasContent = Boolean(proyectoContent ?? libroContent);
+const hasChildren = node.children.length > 0;
+---
+
+<Complementario2Layout
+  title={`${node.number} ${node.title}`}
+  description={`${node.number} — ${node.title}. ${puntoExtra2Meta.title}.`}
+  unitLabel={unitLabel}
+>
+  <Complementario2Breadcrumb node={node} />
+
+  <PageHero title={`${node.number}. ${node.title}`} />
+
+  {hasChildren && !hasContent && <Complementario2Outline node={node} />}
+
+  {proyectoContent ? (
+    <ProyectoFinalSection content={proyectoContent} />
+  ) : libroContent ? (
+    <LibroBlancoSection content={libroContent} />
+  ) : (
+    <section class="content-section placeholder-box" aria-label="Contenido pendiente">
+      <p>
+        <strong>Contenido pendiente — {node.number}</strong><br />
+        Apartado «{node.title}» del Libro Blanco de las Bodas.
+      </p>
+    </section>
+  )}
+
+  {hasChildren && hasContent && <Complementario2Outline node={node} />}
+
+  <ChapterNavigation2 node={node} />
+</Complementario2Layout>

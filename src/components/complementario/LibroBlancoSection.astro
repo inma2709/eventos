@@ -1,0 +1,218 @@
+---
+import type { LibroBlancoSectionContent } from '../../types/libro-blanco-content';
+import LessonArticle from '../LessonArticle.astro';
+import ConceptBox from './ConceptBox.astro';
+import KeyIdeaBox from './KeyIdeaBox.astro';
+import TipBox from './TipBox.astro';
+import RememberBox from './RememberBox.astro';
+import SummaryBox from './SummaryBox.astro';
+import DataBox from './DataBox.astro';
+import TrendBox from './TrendBox.astro';
+import WarningBox from './WarningBox.astro';
+import '../../styles/complementario.css';
+
+interface Props {
+  content: LibroBlancoSectionContent;
+}
+
+const { content } = Astro.props;
+const hasToc = content.toc.length > 0;
+---
+
+<LessonArticle class="pe-section">
+  {hasToc && (
+    <nav class="pe-toc" aria-labelledby="lb-toc-heading">
+      <h2 id="lb-toc-heading" class="pe-toc__heading">En esta página</h2>
+      <ol class="pe-toc__list">
+        {content.toc.map((item) => (
+          <li>
+            <a href={`#${item.id}`} class="pe-toc__link">
+              {item.title}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )}
+
+  <div class="pe-body">
+    <section id="introduccion" class="pe-block">
+      <h2 class="pe-heading">Introducción</h2>
+      <p>{content.introduction}</p>
+    </section>
+
+    {content.development.length > 0 && (
+      <section id="desarrollo" class="pe-block">
+        <h2 class="pe-heading">Desarrollo resumido</h2>
+        {content.development.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </section>
+    )}
+
+    {content.keyData && content.keyData.length > 0 && (
+      <section id="datos-clave" class="pe-block">
+        <h2 class="pe-heading">Datos clave</h2>
+        <DataBox>
+          <ul>
+            {content.keyData.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </DataBox>
+      </section>
+    )}
+
+    {content.dataTables && content.dataTables.length > 0 && (
+      <section id="tablas" class="pe-block">
+        {content.dataTables.map((table) => (
+          <figure class="lb-table-wrap">
+            {table.caption && <figcaption class="lb-table-caption">{table.caption}</figcaption>}
+            <table class="lb-table">
+              <thead>
+                <tr>
+                  {table.headers.map((h) => (
+                    <th scope="col">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {table.rows.map((row) => (
+                  <tr>
+                    {row.map((cell) => (
+                      <td>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </figure>
+        ))}
+      </section>
+    )}
+
+    {content.trends && content.trends.length > 0 && (
+      <section id="tendencias" class="pe-block">
+        <h2 class="pe-heading">Tendencias detectadas</h2>
+        <TrendBox>
+          <ul>
+            {content.trends.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </TrendBox>
+      </section>
+    )}
+
+    {content.keyConcepts && content.keyConcepts.length > 0 && (
+      <section id="conceptos-clave" class="pe-block">
+        <h2 class="pe-heading">Conceptos clave</h2>
+        <div class="pe-concepts">
+          {content.keyConcepts.map((concept) => (
+            <ConceptBox term={concept.term}>
+              <p>{concept.definition}</p>
+            </ConceptBox>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {content.keyIdeas && content.keyIdeas.length > 0 && (
+      <section id="ideas-importantes" class="pe-block">
+        <KeyIdeaBox title="Ideas importantes">
+          <ul>
+            {content.keyIdeas.map((idea) => (
+              <li>{idea}</li>
+            ))}
+          </ul>
+        </KeyIdeaBox>
+      </section>
+    )}
+
+    {content.practicalTips && content.practicalTips.length > 0 && (
+      <section id="aplicacion-profesional" class="pe-block">
+        <h2 class="pe-heading">Aplicación profesional</h2>
+        <TipBox title="Recomendaciones prácticas">
+          <ul>
+            {content.practicalTips.map((tip) => (
+              <li>{tip}</li>
+            ))}
+          </ul>
+        </TipBox>
+      </section>
+    )}
+
+    {content.warnings && content.warnings.length > 0 && (
+      <section id="advertencias" class="pe-block">
+        <WarningBox title="Atención">
+          <ul>
+            {content.warnings.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </WarningBox>
+      </section>
+    )}
+
+    {content.remember.length > 0 && (
+      <section id="recordar" class="pe-block">
+        <RememberBox>
+          <ul>
+            {content.remember.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </RememberBox>
+      </section>
+    )}
+
+    {content.summary.length > 0 && (
+      <section id="resumen" class="pe-block">
+        <SummaryBox>
+          <ul>
+            {content.summary.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </SummaryBox>
+      </section>
+    )}
+  </div>
+</LessonArticle>
+
+<style>
+  .lb-table-wrap {
+    margin: 0 0 var(--space-lg);
+    overflow-x: auto;
+  }
+
+  .lb-table-caption {
+    margin-bottom: var(--space-sm);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-muted);
+  }
+
+  .lb-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-size-sm);
+  }
+
+  .lb-table th,
+  .lb-table td {
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-border);
+    text-align: left;
+  }
+
+  .lb-table th {
+    background: var(--color-bg-alt);
+    color: var(--color-cyan);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .lb-table tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.02);
+  }
+</style>

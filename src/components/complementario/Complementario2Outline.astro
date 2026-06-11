@@ -1,0 +1,71 @@
+---
+import type { ExtraNavNode } from '../../data/punto-extra-2/nav';
+
+interface Props {
+  node: ExtraNavNode;
+}
+
+const { node } = Astro.props;
+
+if (node.children.length === 0) return null;
+---
+
+<section class="pe-outline content-section" aria-labelledby="outline-heading">
+  <h2 id="outline-heading">Contenido de esta sección</h2>
+  <ul class="pe-outline__list">
+    {node.children.map((child) => (
+      <li>
+        <a href={child.href}>
+          <span class="pe-outline__number">{child.number}</span>
+          <span>{child.title}</span>
+        </a>
+        {child.children.length > 0 && (
+          <ul>
+            {child.children.map((sub) => (
+              <li>
+                <a href={sub.href}>
+                  <span class="pe-outline__number">{sub.number}</span>
+                  <span>{sub.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .pe-outline__list {
+    margin: 0;
+    padding-left: var(--space-xl);
+    color: var(--color-text);
+  }
+
+  .pe-outline__list ul {
+    margin-top: var(--space-xs);
+    padding-left: var(--space-lg);
+  }
+
+  .pe-outline__list li {
+    margin-bottom: var(--space-sm);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .pe-outline__list a {
+    color: var(--color-cyan);
+    text-decoration: none;
+  }
+
+  .pe-outline__list a:hover {
+    color: var(--color-pink);
+  }
+
+  .pe-outline__number {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-yellow);
+    margin-right: var(--space-sm);
+  }
+</style>

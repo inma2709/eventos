@@ -28,6 +28,7 @@ const pageContent = getPuntoExtra1Content(puntoExtra1Meta.basePath)!;
   <div class="pe-hub-meta">
     <p><strong>Autoras:</strong> {puntoExtra1Meta.authors}</p>
     <p><strong>Origen:</strong> «El ABC en la Organización de Eventos» — versión web resumida (~40 % del volumen original).</p>
+    <p><strong>Proyecto práctico:</strong> <a href="/manual-complementario/punto-extra-1/proyecto-final">Diseña y Organiza tu Propio Evento</a> — 12 fases guiadas con plantillas y actividades Canva.</p>
   </div>
 
   <PuntoExtraSection content={pageContent} />
@@ -35,8 +36,10 @@ const pageContent = getPuntoExtra1Content(puntoExtra1Meta.basePath)!;
   <section class="pe-hub-chapters" aria-labelledby="chapters-heading">
     <h2 id="chapters-heading">Capítulos</h2>
     {extra1Chapters.map((chapter) => (
-      <a href={chapter.href} class="pe-hub-chapter">
-        <span class="pe-hub-chapter__number">Capítulo {chapter.number}</span>
+      <a href={chapter.href} class:list={['pe-hub-chapter', { 'pe-hub-chapter--project': chapter.slug === 'proyecto-final' }]}>
+        <span class="pe-hub-chapter__number">
+          {chapter.slug === 'proyecto-final' ? 'Proyecto Final' : `Capítulo ${chapter.number}`}
+        </span>
         <p class="pe-hub-chapter__title">{chapter.title.replace(/^Capítulo \d+\.\s*/, '')}</p>
       </a>
     ))}
@@ -44,3 +47,24 @@ const pageContent = getPuntoExtra1Content(puntoExtra1Meta.basePath)!;
 
   <ChapterNavigation node={node} />
 </ComplementarioLayout>
+
+<style>
+  .pe-hub-chapter--project {
+    border-color: var(--color-pink);
+    border-width: 2px;
+    background: rgba(255, 105, 180, 0.05);
+  }
+
+  .pe-hub-chapter--project .pe-hub-chapter__number {
+    color: var(--color-pink);
+  }
+
+  .pe-hub-meta a {
+    color: var(--color-cyan);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .pe-hub-meta a:hover {
+    color: var(--color-pink);
+  }
+</style>

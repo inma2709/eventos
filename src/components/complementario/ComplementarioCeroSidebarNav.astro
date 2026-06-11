@@ -1,0 +1,76 @@
+---
+import type { ExtraNavNode } from '../../data/punto-cero/nav';
+import { isExtraCeroActive } from '../../data/punto-cero/nav';
+
+interface Props {
+  nodes: ExtraNavNode[];
+  currentPath: string;
+  depth?: number;
+}
+
+const { nodes, currentPath, depth = 0 } = Astro.props;
+
+function isExact(currentPath: string, href: string): boolean {
+  const path = currentPath.replace(/\/$/, '') || '/';
+  const target = href.replace(/\/$/, '') || '/';
+  return path === target;
+}
+
+function isPracticeNode(slug: string): boolean {
+  return (
+    slug.startsWith('difusion-caso-practico') ||
+    slug.startsWith('difusion-actividad-practica') ||
+    slug.startsWith('difusion-proyecto-final') ||
+    slug === '8-actividad-guiada' ||
+    slug === '9-practica-principal' ||
+    slug.includes('casos-practicos')
+  );
+}
+---
+
+<ul class:list={['sidebar-nav', depth > 0 && 'sidebar-nav--nested']} data-depth={depth}>
+  {nodes.map((node) => {
+    const isActive = isExact(currentPath, node.href);
+    const hasChildren = node.children.length > 0;
+    const isInBranch = isExtraCeroActive(currentPath, node.href);
+    const isPractice = isPracticeNode(node.slug);
+
+    return (
+      <li class="sidebar-nav__item">
+        {hasChildren ? (
+          <details class="sidebar-nav__branch" data-branch-id={node.id} open={isInBranch}>
+            <summary class="sidebar-nav__summary">
+              <span class="sidebar-nav__chevron" aria-hidden="true"></span>
+              <a
+                href={node.href}
+                class:list={[
+                  'sidebar-nav__link',
+                  'sidebar-nav__link--branch',
+                  { 'sidebar-nav__link--active': isActive },
+                ]}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                <span class="sidebar-nav__number">{node.number}</span>
+                <span class="sidebar-nav__title">{node.title}</span>
+              </a>
+            </summary>
+            <Astro.self nodes={node.children} currentPath={currentPath} depth={depth + 1} />
+          </details>
+        ) : (
+          <a
+            href={node.href}
+            class:list={[
+              'sidebar-nav__link',
+              'sidebar-nav__link--leaf',
+              { 'sidebar-nav__link--active': isActive, 'sidebar-nav__link--practice': isPractice },
+            ]}
+            aria-current={isActive ? 'page' : undefined}
+          >
+            <span class="sidebar-nav__number">{node.number}</span>
+            <span class="sidebar-nav__title">{node.title}</span>
+          </a>
+        )}
+      </li>
+    );
+  })}
+</ul>

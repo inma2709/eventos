@@ -4,9 +4,11 @@ import ComplementarioBreadcrumb from '../../../components/complementario/Complem
 import ComplementarioOutline from '../../../components/complementario/ComplementarioOutline.astro';
 import PageHero from '../../../components/PageHero.astro';
 import PuntoExtraSection from '../../../components/complementario/PuntoExtraSection.astro';
+import ProyectoFinalSection from '../../../components/complementario/ProyectoFinalSection.astro';
 import ChapterNavigation from '../../../components/complementario/ChapterNavigation.astro';
 import { extra1Flat, type ExtraNavNode } from '../../../data/punto-extra-1/nav';
 import { getPuntoExtra1Content } from '../../../data/punto-extra-1/content';
+import { getPe1ProyectoFinalContent, isPe1ProyectoFinalPath } from '../../../data/punto-extra-1/content-proyecto-final';
 import { puntoExtra1Meta } from '../../../data/punto-extra-1/tree';
 
 export function getStaticPaths() {
@@ -27,13 +29,19 @@ interface Props {
 
 const { node } = Astro.props;
 
-const unitLabel =
-  node.depth === 1
+const isProyectoFinal = isPe1ProyectoFinalPath(node.path);
+
+const unitLabel = isProyectoFinal
+  ? node.path === `${puntoExtra1Meta.basePath}/proyecto-final`
+    ? 'Proyecto Final'
+    : `Proyecto Final · ${node.number}`
+  : node.depth === 1
     ? `Capítulo ${node.chapterNumber}`
     : `Capítulo ${node.chapterNumber} · ${node.number}`;
 
-const pageContent = getPuntoExtra1Content(node.path);
-const hasContent = Boolean(pageContent);
+const proyectoContent = isProyectoFinal ? getPe1ProyectoFinalContent(node.path) : undefined;
+const manualContent = !isProyectoFinal ? getPuntoExtra1Content(node.path) : undefined;
+const hasContent = Boolean(proyectoContent ?? manualContent);
 const hasChildren = node.children.length > 0;
 ---
 
@@ -48,8 +56,10 @@ const hasChildren = node.children.length > 0;
 
   {hasChildren && !hasContent && <ComplementarioOutline node={node} />}
 
-  {hasContent ? (
-    <PuntoExtraSection content={pageContent!} />
+  {proyectoContent ? (
+    <ProyectoFinalSection content={proyectoContent} />
+  ) : manualContent ? (
+    <PuntoExtraSection content={manualContent} />
   ) : (
     <section class="content-section placeholder-box" aria-label="Contenido pendiente">
       <p>

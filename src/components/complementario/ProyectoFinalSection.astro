@@ -1,0 +1,332 @@
+---
+import type { ProyectoFinalPhaseContent } from '../../types/proyecto-final-content';
+import LessonArticle from '../LessonArticle.astro';
+import PracticalActivity from '../content/PracticalActivity.astro';
+import TipBox from './TipBox.astro';
+import DataBox from './DataBox.astro';
+import RememberBox from './RememberBox.astro';
+import SummaryBox from './SummaryBox.astro';
+import KeyIdeaBox from './KeyIdeaBox.astro';
+import '../../styles/complementario.css';
+
+interface Props {
+  content: ProyectoFinalPhaseContent;
+}
+
+const { content } = Astro.props;
+const refsTitle = content.refsSectionTitle ?? 'Aplicación del Libro Blanco';
+const hasToc = content.toc.length > 0;
+const hasEval = content.evaluationCriteria && content.evaluationCriteria.length > 0;
+const tocWithEval = hasEval && !content.toc.some((t) => t.id === 'evaluacion')
+  ? [...content.toc, { id: 'evaluacion', title: 'Criterios de evaluación' }]
+  : content.toc;
+---
+
+<LessonArticle class="pe-section pf-section">
+  <header class="pf-header">
+    <p class="pf-header__label">Proyecto Final · Fase {content.phaseNumber}</p>
+    <h2 class="pf-header__title">{content.phaseTitle}</h2>
+  </header>
+
+  {hasToc && (
+    <nav class="pe-toc" aria-labelledby="pf-toc-heading">
+      <h2 id="pf-toc-heading" class="pe-toc__heading">En esta fase</h2>
+      <ol class="pe-toc__list">
+        {tocWithEval.map((item) => (
+        <li>
+          <a href={`#${item.id}`} class="pe-toc__link">{item.title}</a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+  )}
+
+  <div class="pe-body">
+    <section id="introduccion" class="pe-block">
+      <h2 class="pe-heading">Introducción</h2>
+      <p>{content.introduction}</p>
+    </section>
+
+    <section id="explicacion" class="pe-block">
+      <h2 class="pe-heading">Explicación</h2>
+      {content.explanation.map((p) => <p>{p}</p>)}
+    </section>
+
+    {content.libroBlancoRefs && content.libroBlancoRefs.length > 0 && (
+      <section id="datos-libro-blanco" class="pe-block">
+        <h2 class="pe-heading">{refsTitle}</h2>
+        <DataBox title="Datos que debes tener en cuenta">
+          <ul>
+            {content.libroBlancoRefs.map((ref) => (
+              <li>{ref}</li>
+            ))}
+          </ul>
+        </DataBox>
+      </section>
+    )}
+
+    {content.examples && content.examples.length > 0 && (
+      <section id="ejemplos" class="pe-block">
+        <h2 class="pe-heading">Ejemplos profesionales</h2>
+        {content.examples.map((ex) => (
+          <KeyIdeaBox title={ex.title}>
+            <ul>
+              {ex.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </KeyIdeaBox>
+        ))}
+      </section>
+    )}
+
+    {content.dataTables && content.dataTables.length > 0 && (
+      <section id="tablas" class="pe-block">
+        <h2 class="pe-heading">Tablas de trabajo</h2>
+        {content.dataTables.map((table) => (
+          <figure class="lb-table-wrap pf-table-wrap">
+            {table.caption && <figcaption class="lb-table-caption">{table.caption}</figcaption>}
+            <div class="pf-table-scroll">
+              <table class="lb-table pf-table">
+                <thead>
+                  <tr>
+                    {table.headers.map((h) => (
+                      <th scope="col">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {table.rows.map((row) => (
+                    <tr>
+                      {row.map((cell) => (
+                        <td>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="pf-table-hint">Completa esta tabla en tu dossier o en la plantilla descargable.</p>
+          </figure>
+        ))}
+      </section>
+    )}
+
+    <section id="actividades" class="pe-block">
+      <h2 class="pe-heading">Actividades prácticas</h2>
+      {content.activities.map((act) => (
+        <PracticalActivity title={act.title} duration={act.duration} format={act.format}>
+          <ol>
+            {act.steps.map((step) => (
+              <li>{step}</li>
+            ))}
+          </ol>
+          {act.canvaHint && (
+            <TipBox title="Actividad en Canva">
+              <p>{act.canvaHint}</p>
+            </TipBox>
+          )}
+        </PracticalActivity>
+      ))}
+    </section>
+
+    <section id="entregables" class="pe-block">
+      <h2 class="pe-heading">Entregables de la fase</h2>
+      <aside class="pe-box pe-box--deliverable">
+        <h3 class="pe-box__heading">Debes entregar</h3>
+        <ul>
+          {content.deliverables.map((d) => (
+            <li>{d}</li>
+          ))}
+        </ul>
+      </aside>
+    </section>
+
+    {content.templates && content.templates.length > 0 && (
+      <section id="plantillas" class="pe-block">
+        <h2 class="pe-heading">Plantillas de esta fase</h2>
+        <ul class="pf-templates">
+          {content.templates.map((tpl) => (
+            <li class="pf-template-card">
+              <a href={tpl.href} class="pf-template-card__link" target="_blank" rel="noopener noreferrer">
+                <span class="pf-template-card__name">{tpl.name}</span>
+                <span class="pf-template-card__desc">{tpl.description}</span>
+                <span class="pf-template-card__action">Abrir / imprimir →</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section id="recordar" class="pe-block">
+      <RememberBox>
+        <ul>
+          {content.remember.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </RememberBox>
+    </section>
+
+    <section id="resumen" class="pe-block">
+      <SummaryBox>
+        <ul>
+          {content.summary.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </SummaryBox>
+    </section>
+
+    {hasEval && (
+      <section id="evaluacion" class="pe-block">
+        <h2 class="pe-heading">Criterios de evaluación</h2>
+        <TipBox title="Tu trabajo será valorado si…">
+          <ul>
+            {content.evaluationCriteria!.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </TipBox>
+      </section>
+    )}
+  </div>
+</LessonArticle>
+
+<style>
+  .pf-header {
+    margin-bottom: var(--space-2xl);
+    padding-bottom: var(--space-lg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .pf-header__label {
+    margin: 0 0 var(--space-xs);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-yellow);
+  }
+
+  .pf-header__title {
+    margin: 0;
+    font-size: var(--font-size-2xl);
+    color: var(--color-cyan);
+  }
+
+  .pe-box--deliverable {
+    border-left-color: #4ade80;
+    background: rgba(74, 222, 128, 0.08);
+  }
+
+  .pe-box--deliverable .pe-box__heading {
+    color: #4ade80;
+    margin: 0 0 var(--space-sm);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+  }
+
+  .pe-box--deliverable ul {
+    margin: 0;
+    padding-left: var(--space-lg);
+  }
+
+  .pf-table-wrap {
+    margin-bottom: var(--space-xl);
+  }
+
+  .pf-table-scroll {
+    overflow-x: auto;
+  }
+
+  .pf-table td:empty::after,
+  .pf-table td:has(> :empty) {
+    content: '';
+  }
+
+  .pf-table-hint {
+    margin: var(--space-sm) 0 0;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+
+  .pf-templates {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .pf-template-card__link {
+    display: block;
+    padding: var(--space-lg);
+    background: var(--color-surface);
+    border: 1px dashed var(--color-cyan);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .pf-template-card__link:hover {
+    border-color: var(--color-pink);
+    box-shadow: var(--shadow-glow-pink);
+  }
+
+  .pf-template-card__name {
+    display: block;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-cyan);
+    margin-bottom: var(--space-xs);
+  }
+
+  .pf-template-card__desc {
+    display: block;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-sm);
+  }
+
+  .pf-template-card__action {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-pink);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .lb-table-wrap {
+    margin: 0;
+  }
+
+  .lb-table-caption {
+    margin-bottom: var(--space-sm);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-muted);
+  }
+
+  .lb-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-size-sm);
+  }
+
+  .lb-table th,
+  .lb-table td {
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-border);
+    text-align: left;
+    min-width: 6rem;
+  }
+
+  .lb-table th {
+    background: var(--color-bg-alt);
+    color: var(--color-cyan);
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title = 'Dato clave' } = Astro.props;
+---
+
+<aside class="pe-box pe-box--data" aria-labelledby="data-heading">
+  <h3 class="pe-box__heading" id="data-heading">{title}</h3>
+  <div class="pe-box__body">
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .pe-box--data {
+    border-left-color: var(--color-cyan);
+    background: rgba(79, 193, 255, 0.12);
+  }
+
+  .pe-box--data .pe-box__heading {
+    color: var(--color-cyan);
+  }
+</style>

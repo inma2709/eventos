@@ -156,6 +156,13 @@ function bindResize() {
   });
 }
 
+function scrollActiveSidebarLinkIntoView() {
+  const sidebar = getSidebar();
+  if (!sidebar) return;
+  const active = sidebar.querySelector('.sidebar-nav__link--active');
+  active?.scrollIntoView({ block: 'nearest' });
+}
+
 function bindSidebarBranches() {
   const sidebar = document.getElementById('complementario-sidebar');
   if (!sidebar) return;
@@ -187,6 +194,7 @@ let initialized = false;
 export function initComplementarioLayout() {
   restoreSidebarPreference();
   bindSidebarBranches();
+  scrollActiveSidebarLinkIntoView();
 
   if (!initialized) {
     bindControls();

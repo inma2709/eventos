@@ -1,6 +1,8 @@
 ---
 import { manualTree } from '../data/manual';
+import { puntoCeroMeta } from '../data/punto-cero/tree';
 import { puntoExtra1Meta } from '../data/punto-extra-1/tree';
+import { puntoExtra2Meta } from '../data/punto-extra-2/tree';
 import SidebarNav from './SidebarNav.astro';
 
 interface Props {
@@ -9,8 +11,13 @@ interface Props {
 }
 
 const { currentPath, id = 'course-sidebar' } = Astro.props;
-const extraManualHref = `/${puntoExtra1Meta.basePath}`;
-const isExtraManualActive = currentPath.replace(/\/$/, '').startsWith(extraManualHref);
+const extraCeroHref = `/${puntoCeroMeta.basePath}`;
+const extra1Href = `/${puntoExtra1Meta.basePath}`;
+const extra2Href = `/${puntoExtra2Meta.basePath}`;
+const normalizedPath = currentPath.replace(/\/$/, '');
+const isExtraCeroActive = normalizedPath.startsWith(extraCeroHref);
+const isExtra1Active = normalizedPath.startsWith(extra1Href);
+const isExtra2Active = normalizedPath.startsWith(extra2Href);
 ---
 
 <aside class="sidebar" id={id} aria-label="Índice del manual">
@@ -41,13 +48,33 @@ const isExtraManualActive = currentPath.replace(/\/$/, '').startsWith(extraManua
       <span>Inicio del manual</span>
     </a>
     <a
-      href={extraManualHref}
-      class:list={['sidebar__home', 'sidebar__home--extra', { 'sidebar__home--active': isExtraManualActive }]}
+      href={extraCeroHref}
+      class:list={['sidebar__home', 'sidebar__home--extra', { 'sidebar__home--active': isExtraCeroActive }]}
+    >
+      <span class="sidebar__home-icon" aria-hidden="true">◇</span>
+      <span>
+        <span class="sidebar__extra-label">Punto Cero</span>
+        <span class="sidebar__extra-title">¿Qué es un evento? Introducción y difusión de eventos</span>
+      </span>
+    </a>
+    <a
+      href={extra1Href}
+      class:list={['sidebar__home', 'sidebar__home--extra', { 'sidebar__home--active': isExtra1Active }]}
     >
       <span class="sidebar__home-icon" aria-hidden="true">◇</span>
       <span>
         <span class="sidebar__extra-label">Punto Extra 1</span>
         <span class="sidebar__extra-title">El ABC en la Organización de Eventos</span>
+      </span>
+    </a>
+    <a
+      href={extra2Href}
+      class:list={['sidebar__home', 'sidebar__home--extra', { 'sidebar__home--active': isExtra2Active }]}
+    >
+      <span class="sidebar__home-icon" aria-hidden="true">◇</span>
+      <span>
+        <span class="sidebar__extra-label">Punto Extra 2</span>
+        <span class="sidebar__extra-title">Libro Blanco de las Bodas</span>
       </span>
     </a>
     <SidebarNav nodes={manualTree} currentPath={currentPath} />

@@ -1,0 +1,65 @@
+---
+import ComplementarioCeroLayout from '../../../layouts/ComplementarioCeroLayout.astro';
+import ComplementarioCeroBreadcrumb from '../../../components/complementario/ComplementarioCeroBreadcrumb.astro';
+import ComplementarioCeroOutline from '../../../components/complementario/ComplementarioCeroOutline.astro';
+import PageHero from '../../../components/PageHero.astro';
+import LibroBlancoSection from '../../../components/complementario/LibroBlancoSection.astro';
+import ChapterNavigationCero from '../../../components/complementario/ChapterNavigationCero.astro';
+import { extraCeroFlat, type ExtraNavNode } from '../../../data/punto-cero/nav';
+import { getPuntoCeroContent } from '../../../data/punto-cero/content';
+import { puntoCeroMeta } from '../../../data/punto-cero/tree';
+
+export function getStaticPaths() {
+  const childNodes = extraCeroFlat.filter((n) => n.path !== puntoCeroMeta.basePath);
+
+  return childNodes.map((node) => {
+    const slug = node.path.replace(`${puntoCeroMeta.basePath}/`, '');
+    return {
+      params: { slug },
+      props: { node },
+    };
+  });
+}
+
+interface Props {
+  node: ExtraNavNode;
+}
+
+const { node } = Astro.props;
+
+const unitLabel =
+  node.depth === 1
+    ? `Lección ${node.chapterNumber}`
+    : `Lección ${node.chapterNumber} · Apartado ${node.number}`;
+
+const pageContent = getPuntoCeroContent(node.path);
+const hasContent = Boolean(pageContent);
+const hasChildren = node.children.length > 0;
+---
+
+<ComplementarioCeroLayout
+  title={`${node.number} ${node.title}`}
+  description={`${node.number} — ${node.title}. ${puntoCeroMeta.title}.`}
+  unitLabel={unitLabel}
+>
+  <ComplementarioCeroBreadcrumb node={node} />
+
+  <PageHero title={`${node.number}. ${node.title}`} />
+
+  {hasChildren && !hasContent && <ComplementarioCeroOutline node={node} />}
+
+  {pageContent ? (
+    <LibroBlancoSection content={pageContent} />
+  ) : (
+    <section class="content-section placeholder-box" aria-label="Contenido pendiente">
+      <p>
+        <strong>Contenido pendiente — {node.number}</strong><br />
+        Apartado «{node.title}» del Punto Cero.
+      </p>
+    </section>
+  )}
+
+  {hasChildren && hasContent && <ComplementarioCeroOutline node={node} />}
+
+  <ChapterNavigationCero node={node} />
+</ComplementarioCeroLayout>

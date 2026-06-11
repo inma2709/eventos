@@ -1,0 +1,119 @@
+---
+import { puntoCeroMeta } from '../../data/punto-cero/tree';
+import { extraCeroChapters } from '../../data/punto-cero/nav';
+import ComplementarioCeroSidebarNav from './ComplementarioCeroSidebarNav.astro';
+
+interface Props {
+  currentPath: string;
+  id?: string;
+}
+
+const { currentPath, id = 'complementario-sidebar' } = Astro.props;
+const hubPath = `/${puntoCeroMeta.basePath}`;
+const isHubActive = currentPath.replace(/\/$/, '') === hubPath.replace(/\/$/, '');
+
+const lesson = extraCeroChapters[0];
+const sections = lesson?.children ?? [];
+const lessonPath = lesson?.href ?? `${hubPath}/leccion`;
+const normalizedPath = currentPath.replace(/\/$/, '');
+const isLessonActive = normalizedPath === lessonPath.replace(/\/$/, '');
+
+const difusionPracticeSlugs = new Set([
+  'difusion-caso-practico-carrera-solidaria',
+  'difusion-actividad-practica-campana',
+  'difusion-proyecto-final',
+]);
+
+const generalPracticeSlugs = new Set([
+  '7-casos-practicos-comentados',
+  '8-actividad-guiada',
+  '9-practica-principal',
+]);
+
+const coreSections = sections.filter(
+  (section) => !difusionPracticeSlugs.has(section.slug) && !generalPracticeSlugs.has(section.slug)
+);
+const difusionPractices = sections.filter((section) => difusionPracticeSlugs.has(section.slug));
+const generalPractices = sections.filter((section) => generalPracticeSlugs.has(section.slug));
+---
+
+<aside class="sidebar" id={id} aria-label="Índice del Punto Cero">
+  <div class="sidebar__header">
+    <h2 class="sidebar__title">Punto Cero</h2>
+    <button
+      type="button"
+      class="sidebar__close"
+      id="complementario-sidebar-close"
+      aria-label="Cerrar menú"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+
+  <div class="sidebar__tools">
+    <button type="button" class="sidebar__tool-btn" id="complementario-sidebar-expand-all">
+      Expandir todo
+    </button>
+    <button type="button" class="sidebar__tool-btn" id="complementario-sidebar-collapse-all">
+      Colapsar todo
+    </button>
+  </div>
+
+  <nav class="sidebar__nav">
+    <a
+      href={hubPath}
+      class:list={['sidebar__home', { 'sidebar__home--active': isHubActive }]}
+    >
+      <span class="sidebar__home-icon" aria-hidden="true">◆</span>
+      <span>Índice general</span>
+    </a>
+
+    <a
+      href={lessonPath}
+      class:list={['sidebar__home', 'sidebar__home--lesson', { 'sidebar__home--active': isLessonActive }]}
+    >
+      <span class="sidebar__home-icon" aria-hidden="true">▸</span>
+      <span>Lección completa (10 apartados)</span>
+    </a>
+
+    <ComplementarioCeroSidebarNav nodes={coreSections} currentPath={currentPath} />
+
+    {difusionPractices.length > 0 && (
+      <>
+        <p class="sidebar__section-label">Actividades prácticas · difusión</p>
+        <ComplementarioCeroSidebarNav nodes={difusionPractices} currentPath={currentPath} />
+      </>
+    )}
+
+    {generalPractices.length > 0 && (
+      <>
+        <p class="sidebar__section-label">Actividades prácticas · lección</p>
+        <ComplementarioCeroSidebarNav nodes={generalPractices} currentPath={currentPath} />
+      </>
+    )}
+  </nav>
+</aside>
+
+<div class="sidebar-overlay" id="complementario-sidebar-overlay" hidden aria-hidden="true"></div>
+
+<style>
+  .sidebar__home--lesson {
+    margin-bottom: var(--space-sm);
+    border-style: dashed;
+    font-size: var(--font-size-xs);
+  }
+
+  .sidebar__home--lesson .sidebar__home-icon {
+    color: var(--color-cyan);
+  }
+
+  .sidebar__section-label {
+    margin: var(--space-md) 0 var(--space-xs);
+    padding: 0 var(--space-sm);
+    font-size: 0.65rem;
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-yellow);
+  }
+</style>

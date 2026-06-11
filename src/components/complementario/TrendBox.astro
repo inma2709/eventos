@@ -1,0 +1,25 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title = 'Tendencia del mercado' } = Astro.props;
+---
+
+<aside class="pe-box pe-box--trend" aria-labelledby="trend-heading">
+  <h3 class="pe-box__heading" id="trend-heading">{title}</h3>
+  <div class="pe-box__body">
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .pe-box--trend {
+    border-left-color: var(--color-pink);
+    background: rgba(255, 105, 180, 0.1);
+  }
+
+  .pe-box--trend .pe-box__heading {
+    color: var(--color-pink);
+  }
+</style>

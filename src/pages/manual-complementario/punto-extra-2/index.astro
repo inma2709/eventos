@@ -1,0 +1,79 @@
+---
+import Complementario2Layout from '../../../layouts/Complementario2Layout.astro';
+import Complementario2Breadcrumb from '../../../components/complementario/Complementario2Breadcrumb.astro';
+import PageHero from '../../../components/PageHero.astro';
+import LibroBlancoSection from '../../../components/complementario/LibroBlancoSection.astro';
+import ChapterNavigation2 from '../../../components/complementario/ChapterNavigation2.astro';
+import { extra2Hub, extra2Chapters } from '../../../data/punto-extra-2/nav';
+import { getPuntoExtra2Content } from '../../../data/punto-extra-2/content';
+import { puntoExtra2Meta } from '../../../data/punto-extra-2/tree';
+import '../../../styles/complementario.css';
+
+const node = extra2Hub;
+const pageContent = getPuntoExtra2Content(puntoExtra2Meta.basePath)!;
+---
+
+<Complementario2Layout
+  title={puntoExtra2Meta.title}
+  description={puntoExtra2Meta.description}
+  unitLabel="Manual complementario"
+>
+  <Complementario2Breadcrumb node={node} />
+
+  <PageHero
+    title={puntoExtra2Meta.title}
+    description={puntoExtra2Meta.subtitle}
+  />
+
+  <div class="pe-hub-meta">
+    <p><strong>Autor:</strong> {puntoExtra2Meta.authors}</p>
+    <p><strong>Origen:</strong> «Libro Imprescindible de las Bodas» ({puntoExtra2Meta.sourceEdition}) — versión web resumida (~25 % del volumen original).</p>
+    <p><strong>Metodología:</strong> 15.775 cuestionarios válidos · datos Google · INE.</p>
+    <p><strong>Proyecto práctico:</strong> <a href="/manual-complementario/punto-extra-2/proyecto-final">Diseña tu Propia Boda Profesional</a> — 11 fases guiadas con plantillas y actividades en Canva.</p>
+  </div>
+
+  <LibroBlancoSection content={pageContent} />
+
+  <section class="pe-hub-chapters" aria-labelledby="chapters-heading">
+    <h2 id="chapters-heading">Índice por capítulos</h2>
+    {extra2Chapters.map((chapter) => (
+      <a href={chapter.href} class:list={['pe-hub-chapter', { 'pe-hub-chapter--project': chapter.slug === 'proyecto-final' }]}>
+        <span class="pe-hub-chapter__number">
+          {chapter.slug === 'proyecto-final'
+            ? 'Proyecto Final'
+            : chapter.number === 'TM'
+              ? 'Tendencia'
+              : chapter.number === '0'
+                ? 'Presentación'
+                : /^\d+$/.test(chapter.number)
+                  ? `Capítulo ${chapter.number}`
+                  : chapter.number}
+        </span>
+        <p class="pe-hub-chapter__title">{chapter.title.replace(/^Capítulo \d+\.\s*/, '')}</p>
+      </a>
+    ))}
+  </section>
+
+  <ChapterNavigation2 node={node} />
+</Complementario2Layout>
+
+<style>
+  .pe-hub-chapter--project {
+    border-color: var(--color-pink);
+    border-width: 2px;
+    background: rgba(255, 105, 180, 0.05);
+  }
+
+  .pe-hub-chapter--project .pe-hub-chapter__number {
+    color: var(--color-pink);
+  }
+
+  .pe-hub-meta a {
+    color: var(--color-cyan);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .pe-hub-meta a:hover {
+    color: var(--color-pink);
+  }
+</style>

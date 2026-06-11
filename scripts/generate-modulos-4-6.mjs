@@ -37,8 +37,8 @@ function extractPdfText(filePath) {
 function norm(raw) {
   if (!raw) return '';
   let s = raw.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F]/g, ' ');
-  s = s.replace(/([a-záéíóúüñ])\s+(?=[a-záéíóúüñ])/gi, '$1');
-  s = s.replace(/([A-ZÁÉÍÓÚÜÑ])\s+(?=[a-záéíóúüñA-ZÁÉÍÓÚÜÑ])/g, '$1');
+  // Unir letras partidas por extracción PDF (p. ej. "comunicaci ón" → "comunicación")
+  s = s.replace(/([a-záéíóúüñA-ZÁÉÍÓÚÜÑ])\s+(?=[a-záéíóúüñA-ZÁÉÍÓÚÜÑ]{1,3}\b)/g, '$1');
   s = s.replace(/\s+/g, ' ').trim();
   const fixes = [
     [/organizaci\s*ón/gi, 'organización'],
